@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AeroSpot • Magyar Drón Hub</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2300d2ff'/%3E%3Cstop offset='100%25' stop-color='%2310b981'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='24' fill='url(%23g)'/%3E%3Ccircle cx='33' cy='33' r='11' fill='none' stroke='white' stroke-width='7'/%3E%3Ccircle cx='67' cy='33' r='11' fill='none' stroke='white' stroke-width='7'/%3E%3Ccircle cx='33' cy='67' r='11' fill='none' stroke='white' stroke-width='7'/%3E%3Ccircle cx='67' cy='67' r='11' fill='none' stroke='white' stroke-width='7'/%3E%3Crect x='41' y='41' width='18' height='18' rx='5' fill='none' stroke='white' stroke-width='7'/%3E%3C/svg%3E" />
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
   <style>
     :root {
       --bg: #030d12;
@@ -67,7 +68,11 @@
       border-color: transparent;
     }
 
-    .auth-box { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+    .auth-box { display: flex; align-items: center; gap: 8px; font-size: 13px; flex-wrap: wrap; }
+    .auth-avatar {
+      width: 28px; height: 28px; border-radius: 50%; object-fit: cover;
+      border: 1px solid var(--border); display: none;
+    }
     .btn {
       background: var(--panel-2); color: var(--text); border: 1px solid var(--border);
       padding: 8px 12px; border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 13px;
@@ -165,7 +170,6 @@
     .bar-fill.warn { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
     .bar-fill.danger { background: linear-gradient(90deg, #ef4444, #f87171); }
 
-    /* MSN-stílusú Hírek rács */
     .msn-top {
       display: grid;
       grid-template-columns: 1.55fr 1fr;
@@ -319,8 +323,10 @@
       </div>
       <nav class="nav-desktop" id="desktopNav"></nav>
       <div class="auth-box">
+        <img id="authAvatar" class="auth-avatar" alt="" />
         <span id="authStatus" class="muted">Helyi mód</span>
-        <button class="btn btn-accent" id="loginBtn" type="button">Google belépés</button>
+        <div id="g_id_signin"></div>
+        <button class="btn btn-accent" id="loginBtn" type="button" style="display:none;">Google belépés</button>
         <button class="btn" id="logoutBtn" type="button" style="display:none;">Kilépés</button>
       </div>
     </div>
@@ -399,7 +405,7 @@
     <section id="tab-setup" class="section">
       <div class="hero">
         <h1>Setup, Akksi-állapot &amp; Saját Checklist</h1>
-        <p>Helyi mentés (localStorage) + opcionális Firebase Google-fiókos szinkron.</p>
+        <p>Helyi mentés (localStorage) + Google-fiókos backend munkamenet.</p>
       </div>
       <div class="toolbar">
         <select id="flightMinSelect" class="select">
@@ -469,7 +475,8 @@
   </div>
 
   <script type="module">
-    const FIREBASE_CONFIG = { apiKey: "", authDomain: "", projectId: "", storageBucket: "", messagingSenderId: "", appId: "" };
+    const API_BASE = "https://areospot-api.onrender.com";
+    const GOOGLE_CLIENT_ID = "IDE_MASOLD_A_CLIENT_ID.apps.googleusercontent.com";
 
     const TABS = [
       { id: "moves", label: "Mozdulatok", short: "Mozdulat" },
@@ -773,7 +780,9 @@
       checklist: safeGet("aerospot_check", null) || DEFAULT_CHECKLIST.map((t, i) => ({ id: i + 1, text: t, done: false })),
       remoteNews: safeGet("aerospot_remote_news", { fetchedDay: null, updatedAt: null, items: [] }),
       wxMeta: null,
-      wxHourly24: []
+      wxHourly24: [],
+      authUser: safeGet("aerospot_auth_user", null),
+      authToken: localStorage.getItem("aerospot_auth_token") || null
     };
 
     function saveLocal() {
@@ -782,8 +791,106 @@
         localStorage.setItem("aerospot_bats", JSON.stringify(state.batteries));
         localStorage.setItem("aerospot_check", JSON.stringify(state.checklist));
         localStorage.setItem("aerospot_remote_news", JSON.stringify(state.remoteNews));
+        if (state.authUser) localStorage.setItem("aerospot_auth_user", JSON.stringify(state.authUser));
+        else localStorage.removeItem("aerospot_auth_user");
+        if (state.authToken) localStorage.setItem("aerospot_auth_token", state.authToken);
+        else localStorage.removeItem("aerospot_auth_token");
       } catch {}
     }
+
+    function renderAuthUI() {
+      const statusEl = document.getElementById("authStatus");
+      const avatarEl = document.getElementById("authAvatar");
+      const signinEl = document.getElementById("g_id_signin");
+      const fallbackBtn = document.getElementById("loginBtn");
+      const logoutBtn = document.getElementById("logoutBtn");
+
+      if (state.authUser) {
+        statusEl.textContent = state.authUser.name || state.authUser.email || "Bejelentkezve";
+        if (state.authUser.picture) {
+          avatarEl.src = state.authUser.picture;
+          avatarEl.style.display = "inline-block";
+        } else {
+          avatarEl.style.display = "none";
+        }
+        signinEl.style.display = "none";
+        fallbackBtn.style.display = "none";
+        logoutBtn.style.display = "inline-block";
+      } else {
+        statusEl.textContent = "Helyi mód";
+        avatarEl.style.display = "none";
+        signinEl.style.display = "inline-flex";
+        fallbackBtn.style.display = "none";
+        logoutBtn.style.display = "none";
+      }
+    }
+
+    async function handleGoogleCredential(response) {
+      const credential = response?.credential;
+      if (!credential) return;
+      try {
+        const res = await fetch(`${API_BASE}/api/auth/google`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ credential })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error(data.detail || `HTTP ${res.status}`);
+        }
+        state.authToken = data.access_token || data.token || credential;
+        state.authUser = data.user || { name: data.name || data.email || "Google fiók" };
+        saveLocal();
+        renderAuthUI();
+      } catch (err) {
+        openModal("Google belépési hiba", `<p class="muted">${err.message}</p>`);
+      }
+    }
+
+    function initGoogleAuth() {
+      const hasValidClientId = GOOGLE_CLIENT_ID && !GOOGLE_CLIENT_ID.includes("IDE_MASOLD_A_CLIENT_ID");
+      const fallbackBtn = document.getElementById("loginBtn");
+
+      if (!hasValidClientId) {
+        fallbackBtn.style.display = "inline-block";
+        fallbackBtn.onclick = () =>
+          openModal(
+            "Google Client ID hiányzik",
+            "<p class='muted'>Másold be a Google Cloud Console-ban létrehozott Web Client ID-t az <code>index.html</code>-ben lévő <code>GOOGLE_CLIENT_ID</code> konstansba.</p>"
+          );
+        return;
+      }
+
+      const tryRender = () => {
+        if (window.google?.accounts?.id) {
+          window.google.accounts.id.initialize({
+            client_id: GOOGLE_CLIENT_ID,
+            callback: handleGoogleCredential
+          });
+          const target = document.getElementById("g_id_signin");
+          if (target) {
+            target.innerHTML = "";
+            window.google.accounts.id.renderButton(target, {
+              theme: "outline",
+              size: "medium",
+              text: "signin_with"
+            });
+          }
+        } else {
+          setTimeout(tryRender, 200);
+        }
+      };
+      tryRender();
+    }
+
+    window.areospotApiFetch = async function(path, options = {}) {
+      const headers = {
+        "Content-Type": "application/json",
+        ...(options.headers || {}),
+        ...(state.authToken ? { Authorization: `Bearer ${state.authToken}` } : {})
+      };
+      return fetch(`${API_BASE}${path}`, { ...options, headers });
+    };
 
     function renderNav() {
       const d = document.getElementById("desktopNav");
@@ -1356,26 +1463,19 @@
     document.getElementById("wxGust").oninput = renderWeather;
     document.getElementById("wxTemp").oninput = renderWeather;
 
-    if (FIREBASE_CONFIG.apiKey) {
-      const [{ initializeApp }, { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged }] = await Promise.all([
-        import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"),
-        import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js")
-      ]);
-      const app = initializeApp(FIREBASE_CONFIG);
-      const auth = getAuth(app);
-      const provider = new GoogleAuthProvider();
-      document.getElementById("loginBtn").onclick = () => signInWithPopup(auth, provider);
-      document.getElementById("logoutBtn").onclick = () => signOut(auth);
-      onAuthStateChanged(auth, user => {
-        document.getElementById("authStatus").textContent = user ? user.displayName : "Helyi mód";
-        document.getElementById("loginBtn").style.display = user ? "none" : "inline-block";
-        document.getElementById("logoutBtn").style.display = user ? "inline-block" : "none";
-      });
-    } else {
-      document.getElementById("loginBtn").onclick = () =>
-        openModal("Google belépés beállítása", "<p class='muted'>Töltsd ki a <code>FIREBASE_CONFIG</code> mezőit a Firebase konzolból a Google-fiókos belépéshez.</p>");
-    }
+    document.getElementById("logoutBtn").onclick = () => {
+      state.authUser = null;
+      state.authToken = null;
+      saveLocal();
+      if (window.google?.accounts?.id) {
+        window.google.accounts.id.disableAutoSelect();
+      }
+      renderAuthUI();
+      initGoogleAuth();
+    };
 
+    renderAuthUI();
+    initGoogleAuth();
     renderNav();
     renderMoves();
     renderSpots();
