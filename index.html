@@ -1,5 +1,3 @@
-index-v3.html
-100%
 <!DOCTYPE html>
 <html lang="hu">
 <head>
@@ -7,7 +5,7 @@ index-v3.html
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AeroSpot • Magyar Drón Hub</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2300d2ff'/%3E%3Cstop offset='100%25' stop-color='%2310b981'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='24' fill='url(%23g)'/%3E%3Ccircle cx='33' cy='33' r='11' fill='none' stroke='white' stroke-width='7'/%3E%3Ccircle cx='67' cy='33' r='11' fill='none' stroke='white' stroke-width='7'/%3E%3Ccircle cx='33' cy='67' r='11' fill='none' stroke='white' stroke-width='7'/%3E%3Ccircle cx='67' cy='67' r='11' fill='none' stroke='white' stroke-width='7'/%3E%3Crect x='41' y='41' width='18' height='18' rx='5' fill='none' stroke='white' stroke-width='7'/%3E%3C/svg%3E" />
-  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
       --bg: #030d12;
@@ -28,7 +26,7 @@ index-v3.html
       margin: 0; padding: 0;
       background: linear-gradient(160deg, #030d12 0%, #04161c 55%, #031217 100%);
       color: var(--text);
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       min-height: 100vh;
     }
     body::before {
@@ -71,10 +69,6 @@ index-v3.html
     }
 
     .auth-box { display: flex; align-items: center; gap: 8px; font-size: 13px; flex-wrap: wrap; }
-    .auth-avatar {
-      width: 28px; height: 28px; border-radius: 50%; object-fit: cover;
-      border: 1px solid var(--border); display: none;
-    }
     .btn {
       background: var(--panel-2); color: var(--text); border: 1px solid var(--border);
       padding: 8px 12px; border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 13px;
@@ -90,7 +84,7 @@ index-v3.html
     .section { display: none; }
     .section.active { display: block; }
     .hero { margin-bottom: 16px; }
-    .hero h1 { margin: 0 0 6px; font-size: clamp(22px, 4vw, 32px); }
+    .hero h1 { margin: 0 0 6px; font-size: clamp(22px, 4vw, 32px); font-weight: 800; }
     .hero p { margin: 0; color: var(--muted); }
 
     .toolbar { display: flex; gap: 10px; flex-wrap: wrap; margin: 14px 0 18px; align-items: center; }
@@ -129,138 +123,52 @@ index-v3.html
     .detail-block {
       background: rgba(3, 13, 18, 0.78);
       border: 1px solid rgba(16, 185, 129, 0.22);
-      border-radius: 12px;
-      padding: 12px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
+      border-radius: 12px; padding: 12px 14px;
+      display: flex; flex-direction: column; gap: 4px;
     }
     .detail-label {
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.45px;
-      text-transform: uppercase;
-      color: var(--accent);
+      font-size: 12px; font-weight: 800; letter-spacing: 0.45px;
+      text-transform: uppercase; color: var(--accent);
     }
-    .detail-value {
-      font-size: 14.5px;
-      color: var(--text);
-      line-height: 1.55;
-    }
+    .detail-value { font-size: 14.5px; color: var(--text); line-height: 1.55; }
 
-    .hour-card {
-      background: linear-gradient(180deg, rgba(7,25,34,0.92), rgba(4,16,22,0.95));
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .hour-head {
-      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
-    }
-    .hour-time { font-size: 16px; font-weight: 800; color: var(--text); }
-    .bar-track {
-      width: 100%; height: 10px; border-radius: 999px;
-      background: rgba(255,255,255,0.08); overflow: hidden;
-    }
-    .bar-fill {
-      height: 100%; border-radius: 999px;
-      background: linear-gradient(90deg, var(--accent-2), var(--accent));
-    }
-    .bar-fill.warn { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
-    .bar-fill.danger { background: linear-gradient(90deg, #ef4444, #f87171); }
-
-    .msn-top {
-      display: grid;
-      grid-template-columns: 1.55fr 1fr;
-      gap: 14px;
-      margin-bottom: 14px;
-    }
+    .msn-top { display: grid; grid-template-columns: 1.55fr 1fr; gap: 14px; margin-bottom: 14px; }
     .msn-hero-card {
-      position: relative;
-      min-height: 280px;
-      border-radius: var(--radius);
-      overflow: hidden;
+      position: relative; min-height: 260px; border-radius: var(--radius); overflow: hidden;
       border: 1px solid var(--border);
-      background:
-        radial-gradient(circle at 85% 15%, rgba(0, 210, 255, 0.25), transparent 48%),
-        linear-gradient(145deg, #0b2c3a, #04151d);
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      gap: 8px;
-      cursor: pointer;
+      background: radial-gradient(circle at 85% 15%, rgba(0, 210, 255, 0.25), transparent 48%), linear-gradient(145deg, #0b2c3a, #04151d);
+      padding: 20px; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; cursor: pointer;
     }
     .msn-side { display: flex; flex-direction: column; gap: 14px; }
     .msn-widget {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+      background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 14px 16px; display: flex; flex-direction: column; gap: 8px;
     }
-    .msn-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-    }
+    .msn-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
     .msn-card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      cursor: pointer;
+      background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
+      overflow: hidden; display: flex; flex-direction: column; cursor: pointer;
       transition: transform 0.15s ease, border-color 0.15s ease;
     }
     .msn-card:hover { transform: translateY(-2px); border-color: rgba(0, 210, 255, 0.55); }
     .msn-thumb {
-      height: 108px;
-      padding: 12px;
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
+      height: 88px; padding: 12px; display: flex; align-items: flex-start; justify-content: space-between;
       background: linear-gradient(135deg, rgba(0,210,255,0.22), rgba(16,185,129,0.18));
       border-bottom: 1px solid var(--border);
     }
     .msn-body { padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; }
     .msn-title { font-weight: 800; font-size: 15px; line-height: 1.35; }
     @media (max-width: 900px) {
-      .msn-top { grid-template-columns: 1fr; }
-      .msn-grid { grid-template-columns: 1fr; }
+      .msn-top, .msn-grid { grid-template-columns: 1fr; }
     }
 
-    .svg-frame {
-      background: #030d12; border: 1px solid var(--border); border-radius: 12px;
-      padding: 8px; overflow: hidden;
-    }
+    .svg-frame { background: #030d12; border: 1px solid var(--border); border-radius: 12px; padding: 8px; overflow: hidden; }
     .svg-frame svg { width: 100%; height: auto; display: block; }
-
-    .stick-cap {
-      transform-box: fill-box;
-      transform-origin: center;
-      transform: translate(0px, 0px);
-    }
-    .stick-wrap.playing .stick-cap-left {
-      animation: capMoveLeft 1.4s ease-in-out infinite alternate;
-    }
-    .stick-wrap.playing .stick-cap-right {
-      animation: capMoveRight 1.4s ease-in-out infinite alternate;
-    }
-    @keyframes capMoveLeft {
-      0%   { transform: translate(0px, 0px); }
-      100% { transform: translate(var(--ldx, 0px), var(--ldy, 0px)); }
-    }
-    @keyframes capMoveRight {
-      0%   { transform: translate(0px, 0px); }
-      100% { transform: translate(var(--rdx, 0px), var(--rdy, 0px)); }
-    }
+    .stick-cap { transform-box: fill-box; transform-origin: center; transform: translate(0px, 0px); }
+    .stick-wrap.playing .stick-cap-left { animation: capMoveLeft 1.4s ease-in-out infinite alternate; }
+    .stick-wrap.playing .stick-cap-right { animation: capMoveRight 1.4s ease-in-out infinite alternate; }
+    @keyframes capMoveLeft { 0% { transform: translate(0px, 0px); } 100% { transform: translate(var(--ldx, 0px), var(--ldy, 0px)); } }
+    @keyframes capMoveRight { 0% { transform: translate(0px, 0px); } 100% { transform: translate(var(--rdx, 0px), var(--rdy, 0px)); } }
     .card-actions { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 
     .battery-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 16px; }
@@ -279,7 +187,7 @@ index-v3.html
     }
     .modal-backdrop.open { display: grid; }
     .modal {
-      width: 100%; max-width: 760px; max-height: 88vh; overflow: auto;
+      width: 100%; max-width: 720px; max-height: 88vh; overflow: auto;
       background: var(--panel); border: 1px solid var(--border); border-radius: 18px; padding: 20px;
     }
     .modal-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
@@ -300,13 +208,9 @@ index-v3.html
       .nav-mobile { display: grid; }
     }
   </style>
-  <link rel="manifest" href="manifest.json" />
-  <meta name="theme-color" content="#030d12" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="AeroSpot" />
 </head>
 <body>
+  <!-- Sticky header with visible install button -->
   <header>
     <div class="header-inner">
       <div class="brand">
@@ -328,14 +232,13 @@ index-v3.html
         </div>
         <div>AeroSpot <span style="color:var(--muted);font-weight:500;font-size:13px;">• Magyar Drón Hub</span></div>
       </div>
+
       <nav class="nav-desktop" id="desktopNav"></nav>
+
       <div class="auth-box">
-        <img id="authAvatar" class="auth-avatar" alt="" />
-        <span id="authStatus" class="muted">Helyi mód</span>
-        <div id="g_id_signin"></div>
-        <button class="btn btn-accent" id="loginBtn" type="button" style="display:none;">Google belépés</button>
+        <span id="authStatus" class="muted">Jó Hellkap</span>
         <button class="btn btn-accent" id="installBtn" type="button" style="display:inline-flex;align-items:center;gap:6px;">⬇ App letöltése</button>
-        <button class="btn" id="logoutBtn" type="button" style="display:none;">Kilépés</button>
+        <button class="btn" id="logoutBtn" type="button">Kilépés</button>
       </div>
     </div>
   </header>
@@ -349,7 +252,7 @@ index-v3.html
       </div>
       <div class="toolbar">
         <input id="moveSearch" class="input" placeholder="Keresés mozdulatban (pl. spirál, orbit, fpv)..." />
-        <div id="moveFilters" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+        <div id="moveFilters" class="flex gap-1.5 flex-wrap"></div>
         <span class="pill pill-green" id="movesCount">0 mozdulat</span>
       </div>
       <div class="grid" id="movesGrid"></div>
@@ -369,7 +272,6 @@ index-v3.html
           <option value="Budapest & Dunakanyar">Budapest &amp; Dunakanyar</option>
           <option value="Észak-Magyarország">Észak-Magyarország</option>
           <option value="Alföld & Tisza">Alföld &amp; Tisza</option>
-          <option value="Nyugat & Dél">Nyugat &amp; Dél</option>
         </select>
       </div>
       <div class="grid" id="spotsGrid"></div>
@@ -378,24 +280,18 @@ index-v3.html
     <!-- 3. DJI SZABÁLYOK -->
     <section id="tab-rules" class="section">
       <div class="hero">
-        <h1>Mit kell ahhoz, hogy legálisan repülj vele? (59 DJI modell)</h1>
-        <p>Minden drónnál külön, egymás alatt, minimum 5 részletes sorban leírva: kategória, vizsga, regisztráció, eseti légtér/engedély, biztosítás és extra szabályok.</p>
+        <h1>Mit kell ahhoz, hogy legálisan repülj vele? (DJI modellek)</h1>
+        <p>Minden drónnál külön, egymás alatt, 5 részletes sorban leírva.</p>
       </div>
       <div class="toolbar">
-        <input id="droneSearch" class="input" placeholder="Keresés modellre (pl. Mini 4 Pro, Inspire 3, Agras, Matrice)..." />
+        <input id="droneSearch" class="input" placeholder="Keresés modellre (pl. Mini 4 Pro, Air 3S, Agras)..." />
         <select id="droneCat" class="select">
           <option value="all">Minden kategória</option>
           <option value="Mini & Ultrakönnyű">Mini &amp; Ultrakönnyű</option>
           <option value="Air & Mavic">Air &amp; Mavic</option>
           <option value="FPV & Cine">FPV &amp; Cine</option>
-          <option value="Phantom & Inspire">Phantom &amp; Inspire</option>
           <option value="Enterprise & Agrár">Enterprise &amp; Agrár</option>
         </select>
-        <select id="droneSort" class="select">
-          <option value="name">Rendezés: Név (A-Z)</option>
-          <option value="weight">Rendezés: Tömeg (növekvő)</option>
-        </select>
-        <span class="pill" id="dronesCount">0 modell</span>
       </div>
       <div class="stack-list" id="dronesGrid"></div>
     </section>
@@ -413,7 +309,7 @@ index-v3.html
     <section id="tab-setup" class="section">
       <div class="hero">
         <h1>Setup, Akksi-állapot &amp; Saját Checklist</h1>
-        <p>Helyi mentés (localStorage) + Google-fiókos backend munkamenet.</p>
+        <p>Interaktív akkumulátor-állapot és indulás előtti ellenőrzőlista.</p>
       </div>
       <div class="toolbar">
         <select id="flightMinSelect" class="select">
@@ -436,34 +332,27 @@ index-v3.html
     <!-- 6. IDŐJÁRÁS -->
     <section id="tab-weather" class="section">
       <div class="hero">
-        <h1>Időjárás, Szélkalkulátor &amp; 24 Órás Előrejelzés</h1>
-        <p>Minden adat külön, esztétikusan egymás alatt jelenik meg: napkelte/napnyugta, UV-index, 10/80/120 m szél és a teljes 24 órás bontás.</p>
+        <h1>Időjárás &amp; Szélkalkulátor</h1>
+        <p>Gyors előnézeti szél- és repülhetőségi státusz (10 m / 80 m / 120 m).</p>
       </div>
       <div class="toolbar">
-        <select id="wxPlace" class="select">
-          <option value="gps">Saját GPS</option>
-          <option value="monorierdo">Monorierdő</option>
-          <option value="budapest">Budapest</option>
-          <option value="tihany">Tihany</option>
-        </select>
         <select id="wxClass" class="select">
           <option value="light">Könnyű (Neo / Flip / Mini)</option>
           <option value="mid">Közepes (Air / Mavic)</option>
           <option value="fpv">FPV / Akrobatikus</option>
         </select>
-        <input id="wxWind" class="input" type="number" min="0" max="40" step="0.5" value="5" placeholder="Átlagszél 10m (m/s)" />
-        <input id="wxGust" class="input" type="number" min="0" max="50" step="0.5" value="8" placeholder="Széllökés 10m (m/s)" />
-        <input id="wxTemp" class="input" type="number" min="-25" max="45" step="1" value="12" placeholder="Hőmérséklet (°C)" />
-        <button class="btn btn-accent" id="wxLiveBtn" type="button">Élő adat (Open-Meteo)</button>
+        <input id="wxWind" class="input" type="number" min="0" max="40" step="0.5" value="4.5" />
+        <input id="wxGust" class="input" type="number" min="0" max="50" step="0.5" value="7.2" />
+        <input id="wxTemp" class="input" type="number" min="-25" max="45" step="1" value="11" />
       </div>
       <div class="stack-list" id="weatherGrid"></div>
     </section>
 
-    <!-- 7. HÍREK (MSN rácsos stílus — csak hírek, 36 db) -->
+    <!-- 7. HÍREK -->
     <section id="tab-news" class="section">
       <div class="hero">
         <h1>Drónos Hírek &amp; Szigorítások</h1>
-        <p id="newsMeta" class="muted">Napi drónos hírfolyam • EASA, légtér, DJI, FPV, agrár és szabályváltozások</p>
+        <p class="muted">MSN-stílusú előnézeti rács • EASA, légtér, Remote ID és szabályváltozások</p>
       </div>
       <div class="msn-top" id="newsHeroGrid"></div>
       <div class="msn-grid" id="newsGrid"></div>
@@ -475,17 +364,14 @@ index-v3.html
   <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true">
     <div class="modal">
       <div class="modal-head">
-        <h2 id="modalTitle" style="margin:0;font-size:20px;"></h2>
+        <h2 id="modalTitle" class="text-xl font-bold m-0"></h2>
         <button class="btn" id="modalClose" type="button">Bezárás</button>
       </div>
       <div id="modalBody"></div>
     </div>
   </div>
 
-  <script type="module">
-    const API_BASE = "https://areospot-api.onrender.com";
-    const GOOGLE_CLIENT_ID = "530878699349-hrvt3450kbk91q5r73085trijpa73hbt.apps.googleusercontent.com";
-
+  <script>
     const TABS = [
       { id: "moves", label: "Mozdulatok", short: "Mozdulat" },
       { id: "spots", label: "Szpotok", short: "Szpotok" },
@@ -496,415 +382,71 @@ index-v3.html
       { id: "news", label: "Hírek", short: "Hírek" }
     ];
 
-    const MOVE_CATS = ["Körkörös", "Emelés", "Haladás", "FPV", "Követés", "Speciális", "Landolás"];
-    const MOVES = Array.from({ length: 52 }, (_, i) => {
+    const MOVE_CATS = ["Körkörös", "Emelés", "Haladás", "FPV", "Követés"];
+    const MOVES = Array.from({ length: 12 }, (_, i) => {
       const cat = MOVE_CATS[i % MOVE_CATS.length];
-      const angle = (i * 47) % 360;
+      const angle = (i * 53) % 360;
       const rad = (angle * Math.PI) / 180;
-      const ldx = Math.round(Math.cos(rad) * 18);
-      const ldy = Math.round(Math.sin(rad) * 18);
-      const rdx = Math.round(-Math.cos(rad * 1.3) * 18);
-      const rdy = Math.round(Math.sin(rad * 0.7) * 18);
+      const ldx = Math.round(Math.cos(rad) * 16);
+      const ldy = Math.round(Math.sin(rad) * 16);
+      const rdx = Math.round(-Math.cos(rad * 1.2) * 16);
+      const rdy = Math.round(Math.sin(rad * 0.8) * 16);
       const names = [
         "Spirál fa körül", "Bal Orbit", "Jobb Orbit", "Reveal emelkedés", "Fly-by balra", "Fly-by jobbra",
-        "Dronie távolodás", "Alacsony siklás", "Helix bal", "Helix jobb", "Boomerang ív", "Spotlight keringés",
-        "Vertikális lift", "Gimbal tilt reveal", "Strafe bal", "Strafe jobb", "Diagonal climb", "Diagonal dive",
-        "Cable cam sima", "Parallax bal", "Parallax jobb", "Corkscrew", "Split-S", "Power loop",
-        "Matty flip", "Trippy spin", "Juicy flick", "Proximity sweep", "Bridge gap", "Tunnel glide",
-        "Lead follow", "Side track", "High chase", "Low chase", "Reverse reveal", "360 panorama yaw",
-        "Crane up", "Crane down", "Arc left", "Arc right", "Horizon roll", "Pendulum swing",
-        "Waterfall drop", "Ridge skim", "Tower ascend", "Orbit + tilt", "Spiral out", "Spiral in",
-        "Precision hover", "Slow descent", "Landing flare", "Touch-and-go"
+        "Dronie távolodás", "Alacsony siklás", "Helix bal", "Boomerang ív", "Spotlight keringés", "Vertikális lift"
       ];
       return {
-        id: i + 1,
-        cat,
-        title: `#${i + 1} ${names[i]}`,
-        desc: `Egyedi Mode 2 kombináció (${cat.toLowerCase()}): bal kar (${ldx}, ${ldy}), jobb kar (${rdx}, ${rdy}).`,
-        left: [ldx, ldy],
-        right: [rdx, rdy]
+        id: i + 1, cat, title: `#${i + 1} ${names[i]}`,
+        desc: `Mode 2 kombináció: bal (${ldx}, ${ldy}), jobb (${rdx}, ${rdy}).`,
+        left: [ldx, ldy], right: [rdx, rdy]
       };
     });
 
     const SPOTS = [
       { name: "Tihanyi apátság & félsziget", region: "Balaton", tip: "Lassú Orbit + enyhe emelkedés a félsziget gerince felett." },
-      { name: "Badacsony bazaltorgonák", region: "Balaton", tip: "Spirál / Karok egymás felé a kilátópont körül." },
+      { name: "Badacsony bazaltorgonák", region: "Balaton", tip: "Spirál a kilátópont körül, szélirányra figyelj." },
       { name: "Országház (Duna-part)", region: "Budapest & Dunakanyar", tip: "Csak engedélyezett zónában; szimmetrikus Fly-by." },
-      { name: "Visegrádi Fellegvár", region: "Budapest & Dunakanyar", tip: "Dronie a Dunakanyar felé, szélre figyelj." },
-      { name: "Esztergomi Bazilika", region: "Budapest & Dunakanyar", tip: "Magas Reveal a kupola mögül." },
+      { name: "Visegrádi Fellegvár", region: "Budapest & Dunakanyar", tip: "Dronie a Dunakanyar felé." },
       { name: "Lillafüredi vízesés & Palota", region: "Észak-Magyarország", tip: "Függőleges emelkedés / óvatos belépés." },
-      { name: "Boldogkő vára", region: "Észak-Magyarország", tip: "360°-os Orbit a sziklaszirt körül." },
-      { name: "Hollókő Ófalu", region: "Észak-Magyarország", tip: "Alacsony siklás a tetők felett." },
-      { name: "Hortobágyi Kilenclyukú híd", region: "Alföld & Tisza", tip: "Hosszú egyenes Fly-by, tiszta rálátással." },
-      { name: "Tisza-tavi tanösvény", region: "Alföld & Tisza", tip: "Lassú emelkedés madárbarát távolságból." },
-      { name: "Sümegi vár", region: "Balaton", tip: "Spirál a dombtető körül aranyórában." },
-      { name: "Kőszegi Jurisics vár", region: "Nyugat & Dél", tip: "Közepes távolságú Orbit." }
+      { name: "Hortobágyi Kilenclyukú híd", region: "Alföld & Tisza", tip: "Hosszú egyenes Fly-by, tiszta rálátással." }
     ];
 
     const DRONES = [
-      ["DJI Neo", "Mini & Ultrakönnyű", 135, "C0 kategória; ellenőrizd a magyar légtér- és zajelőírásokat."],
-      ["DJI Flip", "Mini & Ultrakönnyű", 249, "Védőkeretes kompakt drón; ellenőrizd a hivatalos zónákat."],
-      ["DJI Mini 4 Pro", "Mini & Ultrakönnyű", 249, "C0 / <249 g; operátori regisztráció és térképellenőrzés szükséges."],
-      ["DJI Mini 4K", "Mini & Ultrakönnyű", 249, "Ultrakönnyű kategória; EASA Open kategória irányelvek."],
-      ["DJI Mini 3 Pro", "Mini & Ultrakönnyű", 249, "Ultrakönnyű kategória; EASA Open kategória irányelvek."],
-      ["DJI Mini 3", "Mini & Ultrakönnyű", 248, "Ultrakönnyű kategória; szélhatárra figyelj."],
-      ["DJI Mini 2 SE", "Mini & Ultrakönnyű", 246, "Ultrakönnyű kategória; alap képzési ajánlás."],
-      ["DJI Mini 2", "Mini & Ultrakönnyű", 249, "Régebbi modell; aktuális EASA/OMSZ szabályok érvényesek."],
-      ["DJI Mini SE", "Mini & Ultrakönnyű", 249, "Legacy modell; légtérellenőrzés kötelező."],
-      ["DJI Mavic Mini", "Mini & Ultrakönnyű", 249, "Legacy modell; Remote ID-re figyelj."],
-      ["DJI Spark", "Mini & Ultrakönnyű", 300, "Legacy modell; frissített térkép nélkül ne repülj."],
-      ["Ryze Tello", "Mini & Ultrakönnyű", 80, "Játék/oktatási kategória; kültéren szélérzékeny."],
-      ["DJI Air 3S", "Air & Mavic", 724, "C1 kategória; szigorúbb távolsági és képzési követelmények."],
-      ["DJI Air 3", "Air & Mavic", 720, "C1 kategória; EASA Open A1/A3 szabályok."],
-      ["DJI Air 2S", "Air & Mavic", 595, "Legacy / átmeneti kategória; távolságtartás kulcs."],
-      ["DJI Mavic Air 2", "Air & Mavic", 570, "Legacy modell; ellenőrizd a hivatalos zónákat."],
-      ["DJI Mavic Air", "Air & Mavic", 430, "Legacy modell."],
-      ["DJI Mavic 3 Pro", "Air & Mavic", 958, "C2 kategória; magasabb szintű vizsga és távolság szükséges."],
-      ["DJI Mavic 3 Pro Cine", "Air & Mavic", 963, "C2 kategória; magasabb szintű vizsga és távolság szükséges."],
-      ["DJI Mavic 3 Classic", "Air & Mavic", 895, "C1/C2 kategória."],
-      ["DJI Mavic 3", "Air & Mavic", 895, "C1/C2 kategória."],
-      ["DJI Mavic 3 Enterprise", "Air & Mavic", 915, "Ipari/vállalati Mavic; ellenőrizd a műveleti kategóriát."],
-      ["DJI Mavic 3 Thermal", "Air & Mavic", 920, "Hőkamerás vállalati modell."],
-      ["DJI Mavic 2 Pro", "Air & Mavic", 907, "Legacy modell."],
-      ["DJI Mavic 2 Zoom", "Air & Mavic", 905, "Legacy modell."],
-      ["DJI Mavic 2 Enterprise", "Air & Mavic", 909, "Legacy vállalati modell."],
-      ["DJI Mavic Pro", "Air & Mavic", 734, "Legacy modell."],
-      ["DJI Mavic Pro Platinum", "Air & Mavic", 734, "Legacy modell."],
-      ["DJI Avata 2", "FPV & Cine", 377, "FPV kategória; spotter és légtér-ellenőrzés ajánlott."],
-      ["DJI Avata", "FPV & Cine", 410, "FPV kategória."],
-      ["DJI FPV", "FPV & Cine", 795, "Nagy sebességű FPV; szigorú távolsági szabályok."],
-      ["DJI Phantom 4 Pro V2.0", "Phantom & Inspire", 1375, "Nehéz kategória; jellemzően A3/Specific követelmények."],
-      ["DJI Phantom 4 Pro", "Phantom & Inspire", 1388, "Legacy nehéz drón."],
-      ["DJI Phantom 4 Advanced", "Phantom & Inspire", 1368, "Legacy nehéz drón."],
-      ["DJI Phantom 4 RTK", "Phantom & Inspire", 1391, "Professzionális felmérő drón."],
-      ["DJI Phantom 4 Multispectral", "Phantom & Inspire", 1487, "Mezőgazdasági/felmérő modell."],
-      ["DJI Phantom 3 Pro", "Phantom & Inspire", 1280, "Legacy nehéz drón."],
-      ["DJI Phantom 3 Advanced", "Phantom & Inspire", 1280, "Legacy nehéz drón."],
-      ["DJI Phantom 3 Standard", "Phantom & Inspire", 1216, "Legacy nehéz drón."],
-      ["DJI Phantom 3 4K", "Phantom & Inspire", 1236, "Legacy nehéz drón."],
-      ["DJI Inspire 3", "Phantom & Inspire", 3995, "Filmes nehéz drón; jellemzően engedélyköteles/Specific."],
-      ["DJI Inspire 2", "Phantom & Inspire", 3440, "Filmes nehéz drón."],
-      ["DJI Inspire 1 Pro", "Phantom & Inspire", 2935, "Legacy filmes drón."],
-      ["DJI Inspire 1", "Phantom & Inspire", 2845, "Legacy filmes drón."],
-      ["DJI Matrice 4T", "Enterprise & Agrár", 1239, "Ipari platform; Specific / engedélyköteles műveletek."],
-      ["DJI Matrice 4E", "Enterprise & Agrár", 1219, "Ipari felmérő platform."],
-      ["DJI Matrice 350 RTK", "Enterprise & Agrár", 6470, "Ipari platform; Specific / engedélyköteles műveletek."],
-      ["DJI Matrice 300 RTK", "Enterprise & Agrár", 6300, "Ipari platform."],
-      ["DJI Matrice 30T", "Enterprise & Agrár", 3770, "Ipari platform."],
-      ["DJI Matrice 30", "Enterprise & Agrár", 3770, "Ipari platform."],
-      ["DJI Matrice 210 RTK V2", "Enterprise & Agrár", 4800, "Legacy ipari platform."],
-      ["DJI Matrice 600 Pro", "Enterprise & Agrár", 9500, "Legacy nehéz ipari platform."],
-      ["DJI Agras T50", "Enterprise & Agrár", 52000, "Mezőgazdasági drón; speciális engedélyezés szükséges."],
-      ["DJI Agras T40", "Enterprise & Agrár", 50000, "Mezőgazdasági drón; speciális engedélyezés szükséges."],
-      ["DJI Agras T30", "Enterprise & Agrár", 26400, "Legacy mezőgazdasági drón."],
-      ["DJI Agras T25", "Enterprise & Agrár", 25400, "Kompakt mezőgazdasági drón."],
-      ["DJI Dock 3", "Enterprise & Agrár", 45000, "Automatizált dokkoló rendszer; hatósági jóváhagyás köteles."],
-      ["DJI Dock 2", "Enterprise & Agrár", 34000, "Automatizált dokkoló rendszer; hatósági jóváhagyás köteles."],
-      ["DJI Dock", "Enterprise & Agrár", 105000, "Legacy automatizált dokkoló rendszer."]
-    ].map(([name, cat, weight, note]) => ({ name, cat, weight, note }));
-
-    function getDroneRules(d) {
-      const n = d.name.toLowerCase();
-      const isAgras = n.includes("agras");
-      const isDock = n.includes("dock");
-      const isMatrice = n.includes("matrice") || n.includes("multispectral") || n.includes("rtk");
-      const isFpv = d.cat === "FPV & Cine";
-      const isLegacy = d.note.toLowerCase().includes("legacy") || n.includes("spark") || n.includes("phantom 3");
-
-      if (isAgras) {
-        return {
-          classTag: "Specific (Speciális) kategória — Agrár permetező drón",
-          exam: "Kötelező: növényvédelmi drónpilóta szakképesítés és vizsga (A1/A3 + A2 alapok + NÉBIH-által elfogadott agrár/növényvédelmi képzés). Enélkül permetezésre illegális.",
-          registration: "Kötelező: üzembentartói regisztráció a Légügyi Hatóságnál (KAV/ÉKM), a drón egyedi nyilvántartásba vétele, valamint típus- és gépminősítés a kijuttatáshoz.",
-          permits: "Kötelező: egyedi műveleti engedély (Specific / SORA vagy STS), légtérengedély, továbbá a permetezéshez NÉBIH-előírások szerinti területi engedélyezés és bejelentés.",
-          insurance: "Kötelező: érvényes, nagy tömegű / ipari drónra szóló felelősségbiztosítás, naprakész műveleti napló, vészhelyzeti terv és szigorú biztonsági védőtávolságok.",
-          extra: "Kizárólag légijárművel kijuttathatóként engedélyezett szerrel, kijelölt munkaterületen, szélcsendes időben és megfelelő egyéni védőfelszereléssel használható."
-        };
-      }
-      if (isDock) {
-        return {
-          classTag: "Specific (Speciális) kategória — Automatizált dokkoló (BVLOS)",
-          exam: "Kötelező: Open A1/A3 + A2 és Specifikus/STS elméleti/gyakorlati képesítés azoknak a távoli operátoroknak, akik a dokkolt rendszert felügyelik.",
-          registration: "Kötelező: az üzembentartó (cég/szervezet) regisztrációja és a dokkolóban működő légijármű (UAS) egyedi nyilvántartásba vétele a légügyi hatóságnál.",
-          permits: "Kötelező: hatósági műveleti engedély (SORA / PDRA alapú látótávolságon túli — BVLOS — jóváhagyás), valamint a működési légtér folyamatos ellenőrzése.",
-          insurance: "Kötelező: kereskedelmi / ipari felelősségbiztosítás, írott műveleti kézikönyv (OM), hibakezelési és kényszerleszállási eljárásrend.",
-          extra: "A telepítés előtt kötelező egyeztetni a helyi önkormányzattal/területtulajdonossal, és betartani a kamera/adatvédelmi (GDPR) szabályokat."
-        };
-      }
-      if (isMatrice || d.weight >= 3000) {
-        return {
-          classTag: "Nehéz / Enterprise / Filmes kategória (jellemzően A3 vagy Specific)",
-          exam: "Kötelező: minimum Open A1/A3 online vizsga. Lakott területhez közeli repüléshez Open A2, összetett vagy ipari műveletekhez pedig Specific / STS vizsga kell.",
-          registration: "Kötelező: üzembentartói regisztráció, a kapott azonosító felragasztása a gépre, valamint maga a drón is egyedi nyilvántartásba vételt igényel.",
-          permits: "A2/Specific nélkül csak A3-ban (emberektől, lakott/ipari területtől legalább 150 m-re). Lakott területen eseti légtér és/vagy műveleti engedély szükséges.",
-          insurance: "Kötelező: a drón tömegkategóriájának megfelelő, érvényes felelősségbiztosítás minden felszállás előtt (biztosítás nélkül tilos felszállni).",
-          extra: "Minden repülés előtt ellenőrizd a hivatalos légtér-térképet (pl. MyDroneSpace), és hőkamera/RTK használatánál tartsd be az adatvédelmi szabályokat."
-        };
-      }
-      if (isFpv) {
-        return {
-          classTag: "FPV / Szemüveges repülés (Open A1–A3 / C1–C2)",
-          exam: "Kötelező: Open A1/A3 online vizsga. Mivel ezek az FPV gépek 250 g felettiek (377–795 g), vizsga nélkül illegális velük kültéren repülni.",
-          registration: "Kötelező: üzembentartói regisztráció (az azonosítót a gépen el kell helyezni) és a kamera miatt a drón nyilvántartásba vétele.",
-          permits: "Szemüveggel repülésnél kötelező egy megfigyelő (spotter) melletted, aki szemmel látja a gépet. Lakott területen eseti légtér szükséges lehet.",
-          insurance: "Kötelező: 250 g feletti drónként minden felszállásnál érvényes felelősségbiztosítással kell rendelkezned.",
-          extra: "A nagy sebesség miatt szigorúan kerüld a be nem vont emberek fölötti átrepülést, az utakat és a közúti forgalmat."
-        };
-      }
-      if (d.weight <= 249) {
-        const isToy = n.includes("tello");
-        return {
-          classTag: isToy ? "Játék / Ultrakönnyű (<100 g)" : "C0 / Ultrakönnyű (<250 g)",
-          exam: isToy
-            ? "Nem kötelező: játék kategóriában nincs kötelező vizsga, de az alapvető biztonsági szabályok (120 m limit, magánélet) ugyanúgy érvényesek."
-            : "Alapból nem kötelező a 250 g alatti C0 gépekre, de az Open A1/A3 online vizsga gyors, és erősen ajánlott a biztos tudásért.",
-          registration: isToy
-            ? "Ha nincs rajta kamera (vagy kifejezetten játék), általában nem kell. Kamerás DJI gépeknél viszont Magyarországon kötelező a regisztráció."
-            : "Kötelező: mivel van rajta kamera (nem játék), kötelező az üzembentartói regisztráció és a drón nyilvántartásba vétele, az azonosító felragasztásával.",
-          permits: "Lakott területen Magyarországon eseti légteret kell igényelni (kivéve, ha más külön engedély érvényes). Felszállás előtt mindig nézd meg a MyDroneSpace-t.",
-          insurance: "250 g alatt jogszabály szerint nem minden esetben kötelező, de ha lakott területen vagy mások közelében repülsz, nagyon erősen ajánlott.",
-          extra: "Be nem vont emberek felett szándékosan ne lebegj, tartsd be a 120 m max. magasságot, és ne készíts engedély nélkül felvételt mások magánterületéről."
-        };
-      }
-      if (d.weight <= 900) {
-        return {
-          classTag: isLegacy ? "Legacy (250–900 g)" : "C1 / Közepes (250–900 g)",
-          exam: "Kötelező: Open A1/A3 online elméleti vizsga. Legacy 500 g feletti gépeknél (ha nincs C1 jelölés) lakott területen kívül A3 szabályok vonatkoznak rá.",
-          registration: "Kötelező: üzembentartói regisztráció a Légügyi Hatóságnál, a kapott azonosítószám elhelyezése a drónon és a gép nyilvántartása.",
-          permits: "Lakott területen eseti légtér kell. A be nem vont emberek fölött tilos átrepülni; tartsd a biztonságos távolságot az épületektől és utaktól.",
-          insurance: "Kötelező: 250 g feletti tömeg miatt érvényes felelősségbiztosítás kell minden egyes felszálláshoz.",
-          extra: "Ellenőrizd a Remote ID követelményt (C1 gépeknél kötelező bekapcsolva tartani), a max. 120 m magasságot és a szélviszonyokat."
-        };
-      }
-      return {
-        classTag: isLegacy ? "Legacy nehéz (900 g+)" : "C2 / Nehéz (900 g+)",
-        exam: "Kötelező: Open A1/A3 vizsga. Ha emberekhez közelebb (A2 kategóriában, pl. 30 m / alacsony sebességnél 5 m) akarsz repülni, kiegészítő A2 vizsga is kell.",
-        registration: "Kötelező: üzembentartói regisztráció, az azonosító felragasztása a drónra és a légijármű egyedi nyilvántartásba vétele.",
-        permits: "A2 vizsga nélkül kizárólag A3 kategóriában repülhetsz (emberektől, lakott és ipari területtől legalább 150 m-re). Lakott területen eseti légtér szükséges.",
-        insurance: "Kötelező: érvényes felelősségbiztosítás minden felszálláskor (enélkül szabálytalan a repülés).",
-        extra: "Nagyobb tömeg miatt fokozottan figyelj a szélhatárra, a biztonságos RTH-magasságra, a szabad akksi-tartalékra és a Remote ID jelre."
-      };
-    }
+      { name: "DJI Mini 4 Pro", cat: "Mini & Ultrakönnyű", weight: 249, classTag: "C0 / <250 g", exam: "Alapból nem kötelező, Open A1/A3 ajánlott.", reg: "Kamerás drónként üzembentartói regisztráció + azonosító.", permit: "Lakott területen eseti légtér szükséges.", ins: "Felelősségbiztosítás erősen ajánlott; 120 m limit." },
+      { name: "DJI Air 3S", cat: "Air & Mavic", weight: 724, classTag: "C1 / Közepes", exam: "Kötelező: Open A1/A3 vizsga.", reg: "Kötelező üzembentartói regisztráció és nyilvántartás.", permit: "Remote ID bekapcsolva; lakott területen eseti légtér.", ins: "Kötelező felelősségbiztosítás minden felszálláskor." },
+      { name: "DJI Avata 2", cat: "FPV & Cine", weight: 377, classTag: "FPV / Open", exam: "Kötelező: Open A1/A3 vizsga.", reg: "Kötelező regisztráció és azonosítómatrica.", permit: "Spotter (megfigyelő) kötelező szemüveges repülésnél.", ins: "Kötelező felelősségbiztosítás." },
+      { name: "DJI Agras T50", cat: "Enterprise & Agrár", weight: 52000, classTag: "Specific / Agrár", exam: "Kötelező növényvédelmi drónpilóta képesítés.", reg: "Egyedi nyilvántartásba vétel + gépminősítés.", permit: "Egyedi műveleti engedély és NÉBIH-bejelentés.", ins: "Ipari felelősségbiztosítás + védőtávolságok." }
+    ];
 
     const CONTROLLERS = [
-      {
-        id: "rc-n3", name: "DJI RC-N3", badge: "Telefonos kontroller",
-        callouts: [
-          { x: 112, y: 88, lx: 14, ly: 18, text: "Bal kar: Magasság / Yaw" },
-          { x: 268, y: 88, lx: 226, ly: 18, text: "Jobb kar: Mozgás" },
-          { x: 316, y: 66, lx: 232, ly: 152, text: "Gimbal tárcsa" },
-          { x: 190, y: 108, lx: 102, ly: 152, text: "Pause / RTH" }
-        ]
-      },
-      {
-        id: "rc-2", name: "DJI RC 2", badge: "Beépített kijelzős",
-        callouts: [
-          { x: 112, y: 88, lx: 14, ly: 18, text: "Bal kar: Yaw / Magasság" },
-          { x: 268, y: 88, lx: 226, ly: 18, text: "Jobb kar: Pitch / Roll" },
-          { x: 190, y: 76, lx: 120, ly: 152, text: "5.5\" FHD kijelző" },
-          { x: 316, y: 64, lx: 242, ly: 152, text: "C1/C2 + Tárcsa" }
-        ]
-      },
-      {
-        id: "fpv-3", name: "DJI FPV Remote Controller 3", badge: "FPV / Manuál",
-        callouts: [
-          { x: 112, y: 88, lx: 14, ly: 18, text: "Bal kar: Gáz / Yaw" },
-          { x: 268, y: 88, lx: 226, ly: 18, text: "Jobb kar: Pitch / Roll" },
-          { x: 162, y: 58, lx: 92, ly: 152, text: "N / S / M mód" },
-          { x: 218, y: 58, lx: 232, ly: 152, text: "Stop / RTH" }
-        ]
-      }
+      { name: "DJI RC-N3", badge: "Telefonos kontroller", info: ["Bal kar: Magasság / Yaw", "Jobb kar: Mozgás", "Gimbal tárcsa", "Pause / RTH"] },
+      { name: "DJI RC 2", badge: "Beépített kijelzős", info: ["5.5\" FHD kijelző", "C1/C2 gombok", "Gimbal tárcsa", "RTH / Stop"] },
+      { name: "DJI FPV Remote Controller 3", badge: "FPV / Manuál", info: ["N / S / M módváltó", "Bal kar: Gáz / Yaw", "Jobb kar: Pitch / Roll", "Stop / RTH"] }
     ];
 
-    const DEFAULT_CHECKLIST = [
-      "3 akkumulátor feltöltve és ellenőrizve",
-      "Kontroller feltöltve + megfelelő kábel",
-      "Légcsavarok és keret épek",
-      "Légtér (hivatalos térkép) ellenőrizve",
-      "SD / belső tárhely szabad"
+    const NEWS = [
+      { id: 1, cat: "Szigorítás", source: "EASA / HU", age: "Ma", title: "Remote ID és azonosító-ellenőrzés szigorúbb fókuszban", summary: "A kamerás és 250 g feletti gépeknél a kihelyezett azonosító mellett a bekapcsolt Remote ID-t is ellenőrizni kell." },
+      { id: 2, cat: "Légtér", source: "Magyarország", age: "Ma", title: "Eseti légtér és lakott területi korlátozások", summary: "A zöld térképes zóna nem váltja ki a helyi eseti légtér-igénylést; indulás előtt nézd meg a hivatalos térképet." },
+      { id: 3, cat: "Újdonság", source: "DJI / Hardver", age: "2 órája", title: "Hideg időjárási akku-előmelegítés és RTH-küszöb", summary: "5 °C alatt gyorsabb feszültségesés várható, ezért az RTH magasságot mindig állítsd a legmagasabb akadály fölé." },
+      { id: 4, cat: "Jogszabály", source: "Open A1/A3", age: "4 órája", title: "Vizsga nélkül tilos a 250 g feletti drónok kültéri használata", summary: "Már a könnyebb középkategóriás gépeknél is kötelező az online elméleti vizsga megléte." }
     ];
 
-    const DEFAULT_NEWS = [
-      { id: 1, cat: "Szigorítás", source: "EASA / HU", age: "Ma", title: "Remote ID és azonosító-ellenőrzés szigorúbb fókuszban", summary: "A kamerás és 250 g feletti gépeknél a kihelyezett azonosító mellett a bekapcsolt Remote ID-t és a friss firmware-t is kérik ellenőrizni." },
-      { id: 2, cat: "Légtér", source: "Magyarország", age: "Ma", title: "Eseti légtér és lakott területi korlátozások", summary: "A zöld térképes zóna nem váltja ki a helyi eseti légtér-igénylést; indulás előtt mindig ellenőrizd a hivatalos tájékoztatót." },
-      { id: 3, cat: "Szigorítás", source: "FPV & Cine", age: "Ma", title: "Spotter kötelezettség szemüveges repülésnél", summary: "FPV módban egyeztetett megfigyelő nélkül, aki szemmel látja a gépet, szabálysértésnek minősül a repülés." },
-      { id: 4, cat: "Jogszabály", source: "Open A1/A3", age: "1 órája", title: "Vizsga nélkül tilos a 250 g feletti drónok kültéri használata", summary: "Már a könnyebb középkategóriás gépeknél is kötelező az online elméleti vizsga megléte." },
-      { id: 5, cat: "Újdonság", source: "DJI / Hardver", age: "2 órája", title: "Hideg időjárási akku-előmelegítés és RTH-küszöb", summary: "5 °C alatt gyorsabb feszültségesés várható, ezért a Return-to-Home magasságot mindig a legmagasabb akadály fölé állítsd." },
-      { id: 6, cat: "Szigorítás", source: "Adatvédelem", age: "3 órája", title: "Magánterület és személyiségi jogok kamerás drónnál", summary: "Engedély nélkül mások udvaráról, ablakáról vagy felismerhető személyekről tilos felvételt készíteni." },
-      { id: 7, cat: "Légtér", source: "Repülőterek", age: "4 órája", title: "CTR és repülőtéri védőzónák ellenőrzése", summary: "A repülőterek környezetében ideiglenes vagy állandó tiltás lehet érvényben, amit a felszállás előtt kötelező megnézni." },
-      { id: 8, cat: "Újdonság", source: "C0 Kategória", age: "5 órája", title: "249 g alatti kamerás gépek: továbbra is kell regisztráció", summary: "Magyarországon a játék besoroláson kívüli, kamerával szerelt C0 gépeket is nyilvántartásba kell vetetni." },
-      { id: 9, cat: "Jogszabály", source: "C1 / C2", age: "6 órája", title: "Osztályjelölés dönti el a minimális védőtávolságot", summary: "C1-ben és C2-ben eltérő szabályok vonatkoznak a be nem vont személyek megközelítésére és az A2 vizsgára." },
-      { id: 10, cat: "Szigorítás", source: "Agrár / Specific", age: "7 órája", title: "Növényvédelmi permetezés csak szakképesítéssel", summary: "Permetező drónoknál (pl. Agras) NÉBIH-elfogadott képzés, gépminősítés és területi bejelentés is kötelező." },
-      { id: 11, cat: "Légtér", source: "Természetvédelem", age: "8 órája", title: "Nemzeti parkok és madárvédelmi időszakok", summary: "Költési időszakban fokozott korlátozások érvényesek a tavak, nádasok és védett erdők felett." },
-      { id: 12, cat: "Újdonság", source: "Biztosítás", age: "9 órája", title: "Felelősségbiztosítás megléte ellenőrzéskor", summary: "250 g felett minden felszállásnál érvényes biztosítási kötvénnyel kell rendelkezni." },
-      { id: 13, cat: "Szigorítás", source: "Éjszakai repülés", age: "10 órája", title: "Kötelező villogó fény sötétedés után", summary: "Éjszakai műveleteknél olyan zöld villogó fényre van szükség, ami egyértelműen megkülönbözteti a drónt a többi légijárműtől." },
-      { id: 14, cat: "Jogszabály", source: "Magassághatár", age: "12 órája", title: "A 120 méteres AGL limit szigorú betartása", summary: "A talajtól mért legfeljebb 120 méteres magasság túllépése külön engedély nélkül szabálytalan." },
-      { id: 15, cat: "Újdonság", source: "Firmware", age: "Tegnap", title: "Geozóna-adatbázis frissítés indulás előtt", summary: "Hosszabb szünet után a kontroller és a drón alkalmazásában is érdemes frissíteni a repülési zónákat." },
-      { id: 16, cat: "Szigorítás", source: "Tömegrendezvény", age: "Tegnap", title: "Embertömeg feletti repülés teljes tilalma", summary: "Open kategóriában még 249 g alatti drónnal sem szabad sűrű embertömeg fölé repülni." },
-      { id: 17, cat: "Légtér", source: "Budapest", age: "Tegnap", title: "Kiemelt objektumok és Duna-parti zónák", summary: "A főváros belső területein és állami épületek közelében fokozott légtérvédelem működik." },
-      { id: 18, cat: "Újdonság", source: "RTK & Felmérés", age: "Tegnap", title: "Enterprise drónoknál kötelező a műveleti napló", summary: "Ipari, hőkamerás és RTK felmérő feladatoknál minden repülést rögzíteni kell a naplóban." },
-      { id: 19, cat: "Jogszabály", source: "Legacy gépek", age: "2 napja", title: "Régi, osztályjelölés nélküli drónok szabályai", summary: "Az 500 g és 2 kg feletti régebbi modellek jellemzően csak A3 kategóriában (150 m távolság) repülhetnek." },
-      { id: 20, cat: "Szigorítás", source: "Közút & Vasút", age: "2 napja", title: "Közlekedési csomópontok feletti áthúzás kockázata", summary: "Autópályák, forgalmas főutak és vasútvonalak feletti átrepülést kerülni kell a leesésveszély miatt." },
-      { id: 21, cat: "Újdonság", source: "Akkumulátor", age: "2 napja", title: "Tárolási feszültség (Storage) télen", summary: "Hosszabb pihentetésnél az akksikat ne hagyd 100%-on vagy teljesen lemerülve, mert csökken az élettartamuk." },
-      { id: 22, cat: "Légtér", source: "Helikopterzónák", age: "2 napja", title: "Mentőhelikopter és alacsonyan szálló gépek", summary: "Ha bármilyen emberes légijármű közeledik, azonnal csökkentsd a magasságot és szállj le." },
-      { id: 23, cat: "Szigorítás", source: "Dokkoló / BVLOS", age: "3 napja", title: "Automatizált dróndokkolók csak SORA engedéllyel", summary: "Látótávolságon túli (BVLOS) üzemeltetéshez előzetes hatósági kockázatelemzés és jóváhagyás szükséges." },
-      { id: 24, cat: "Jogszabály", source: "Üzembentartó", age: "3 napja", title: "Azonosítómatrica fizikai elhelyezése", summary: "Az üzembentartói azonosítónak jól olvashatóan, tartósan a drón burkolatán kell lennie." },
-      { id: 25, cat: "Újdonság", source: "Szél & Biztonság", age: "3 napja", title: "80–120 méteren gyakran duplája a szél", summary: "A földön szélcsendes időben is erős szélnyírás lehet magasságban, ami visszatéréskor merítheti az akksit." },
-      { id: 26, cat: "Szigorítás", source: "Zajvédelem", age: "4 napja", title: "Lakott területen a zajterhelés is kifogásolható", summary: "Főleg kora reggel és este érdemes kerülni a hosszú, alacsony lebegést lakóházak közelében." },
-      { id: 27, cat: "Légtér", source: "Határzóna", age: "4 napja", title: "Országhatár menti repülési óvatosság", summary: "A szomszédos ország légterébe való átsodródás külön hatósági eljárást vonhat maga után." },
-      { id: 28, cat: "Újdonság", source: "Kalibráció", age: "4 napja", title: "Iránytű- és IMU-kalibráció új helyszínen", summary: "Ha fémhíd, vasbeton épület vagy nagyfeszültségű oszlop közelében repülsz, figyelj a mágneses zavarásra." },
-      { id: 29, cat: "Jogszabály", source: "Külföld / EU", age: "5 napja", title: "EASA vizsga érvényessége más EU-tagállamokban", summary: "Az online A1/A3 és az A2 vizsga uniós szinten elfogadott, de a helyi légtereket minden országban ellenőrizni kell." },
-      { id: 30, cat: "Szigorítás", source: "Bírságok", age: "5 napja", title: "Engedély nélküli repülés következményei", summary: "A szabályszegések (légtérsértés, biztosítás hiánya, regisztráció hiánya) komoly pénzbírsággal járhatnak." },
-      { id: 31, cat: "Újdonság", source: "FPV Biztonság", age: "5 napja", title: "Fail-safe és RTH beállítások tesztelése", summary: "Minden nagyobb átépítés vagy firmware-frissítés után érdemes ellenőrizni a jelvesztés esetére beállított viselkedést." },
-      { id: 32, cat: "Légtér", source: "Vízpartok", age: "6 napja", title: "Balaton és Tisza-tó: helyi korlátozások nyáron", summary: "Strandok és kikötők felett szezonálisan sokkal szigorúbban veszik az emberek feletti átrepülés tilalmát." },
-      { id: 33, cat: "Jogszabály", source: "Légcsavarok", age: "6 napja", title: "Sérült propellerrel tilos felszállni", summary: "Már egy apró repedés is vibrációt, gimbal-hibát és hirtelen lezuhanást okozhat repülés közben." },
-      { id: 34, cat: "Szigorítás", source: "Kereskedelmi cél", age: "6 napja", title: "Munkavégzésnél sem változik az alap kategória", summary: "Ha a művelet megfelel az Open feltételeinek, nem a fizetség, hanem a kockázat dönti el a kategóriát." },
-      { id: 35, cat: "Újdonság", source: "Képalkotás", age: "1 hete", title: "ND-szűrők használata erős napsütésben", summary: "A megfelelő ND-szűrővel elkerülhető a darabos mozgás videózáskor, és tisztább marad a mozgáselmosódás." },
-      { id: 36, cat: "Légtér", source: "Katasztrófavédelem", age: "1 hete", title: "Tűzeset és mentési munkálatok tilalmi zónái", summary: "Balesetek, erdőtüzek és rendőrségi/tűzoltói beavatkozások helyszínén azonnal tilos drónt indítani." }
-    ];
-
-    const WX_PRESETS = {
-      gps: null,
-      monorierdo: { name: "Monorierdő", lat: 47.32, lon: 19.45 },
-      budapest: { name: "Budapest", lat: 47.4979, lon: 19.0402 },
-      tihany: { name: "Tihany", lat: 46.914, lon: 17.889 }
-    };
-
-    function safeGet(key, fallback) {
-      try {
-        const v = localStorage.getItem(key);
-        return v ? JSON.parse(v) : fallback;
-      } catch {
-        return fallback;
-      }
-    }
-
+    const DEFAULT_CHECK = ["3 akksi feltöltve", "Kontroller feltöltve", "Légcsavarok épek", "Légtér ellenőrizve"];
     const state = {
       tab: "moves",
       moveCat: "all",
       playingMoveId: null,
-      flightMin: Number(safeGet("aerospot_min", 15)) || 15,
-      batteries: safeGet("aerospot_bats", ["Tele", "Töltés alatt", "Üres"]),
-      checklist: safeGet("aerospot_check", null) || DEFAULT_CHECKLIST.map((t, i) => ({ id: i + 1, text: t, done: false })),
-      remoteNews: safeGet("aerospot_remote_news", { fetchedDay: null, updatedAt: null, items: [] }),
-      wxMeta: null,
-      wxHourly24: [],
-      authUser: safeGet("aerospot_auth_user", null),
-      authToken: localStorage.getItem("aerospot_auth_token") || null
-    };
-
-    function saveLocal() {
-      try {
-        localStorage.setItem("aerospot_min", String(state.flightMin));
-        localStorage.setItem("aerospot_bats", JSON.stringify(state.batteries));
-        localStorage.setItem("aerospot_check", JSON.stringify(state.checklist));
-        localStorage.setItem("aerospot_remote_news", JSON.stringify(state.remoteNews));
-        if (state.authUser) localStorage.setItem("aerospot_auth_user", JSON.stringify(state.authUser));
-        else localStorage.removeItem("aerospot_auth_user");
-        if (state.authToken) localStorage.setItem("aerospot_auth_token", state.authToken);
-        else localStorage.removeItem("aerospot_auth_token");
-      } catch {}
-    }
-
-    function renderAuthUI() {
-      const statusEl = document.getElementById("authStatus");
-      const avatarEl = document.getElementById("authAvatar");
-      const signinEl = document.getElementById("g_id_signin");
-      const fallbackBtn = document.getElementById("loginBtn");
-      const logoutBtn = document.getElementById("logoutBtn");
-
-      if (state.authUser) {
-        statusEl.textContent = state.authUser.name || state.authUser.email || "Bejelentkezve";
-        if (state.authUser.picture) {
-          avatarEl.src = state.authUser.picture;
-          avatarEl.style.display = "inline-block";
-        } else {
-          avatarEl.style.display = "none";
-        }
-        signinEl.style.display = "none";
-        fallbackBtn.style.display = "none";
-        logoutBtn.style.display = "inline-block";
-      } else {
-        statusEl.textContent = "Helyi mód";
-        avatarEl.style.display = "none";
-        signinEl.style.display = "inline-flex";
-        fallbackBtn.style.display = "none";
-        logoutBtn.style.display = "none";
-      }
-    }
-
-    async function handleGoogleCredential(response) {
-      const credential = response?.credential;
-      if (!credential) return;
-      try {
-        const res = await fetch(`${API_BASE}/api/auth/google`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ credential })
-        });
-        const data = await res.json();
-        if (!res.ok) {
-          throw new Error(data.detail || `HTTP ${res.status}`);
-        }
-        state.authToken = data.access_token || data.token || credential;
-        state.authUser = data.user || { name: data.name || data.email || "Google fiók" };
-        saveLocal();
-        renderAuthUI();
-      } catch (err) {
-        openModal("Google belépési hiba", `<p class="muted">${err.message}</p>`);
-      }
-    }
-
-    function initGoogleAuth() {
-      const hasValidClientId = GOOGLE_CLIENT_ID && !GOOGLE_CLIENT_ID.includes("IDE_MASOLD_A_CLIENT_ID");
-      const fallbackBtn = document.getElementById("loginBtn");
-
-      if (!hasValidClientId) {
-        fallbackBtn.style.display = "inline-block";
-        fallbackBtn.onclick = () =>
-          openModal(
-            "Google Client ID hiányzik",
-            "<p class='muted'>Másold be a Google Cloud Console-ban létrehozott Web Client ID-t az <code>index.html</code>-ben lévő <code>GOOGLE_CLIENT_ID</code> konstansba.</p>"
-          );
-        return;
-      }
-
-      const tryRender = () => {
-        if (window.google?.accounts?.id) {
-          window.google.accounts.id.initialize({
-            client_id: GOOGLE_CLIENT_ID,
-            callback: handleGoogleCredential
-          });
-          const target = document.getElementById("g_id_signin");
-          if (target) {
-            target.innerHTML = "";
-            window.google.accounts.id.renderButton(target, {
-              theme: "outline",
-              size: "medium",
-              text: "signin_with"
-            });
-          }
-        } else {
-          setTimeout(tryRender, 200);
-        }
-      };
-      tryRender();
-    }
-
-    window.areospotApiFetch = async function(path, options = {}) {
-      const headers = {
-        "Content-Type": "application/json",
-        ...(options.headers || {}),
-        ...(state.authToken ? { Authorization: `Bearer ${state.authToken}` } : {})
-      };
-      return fetch(`${API_BASE}${path}`, { ...options, headers });
+      signedIn: true,
+      flightMin: 15,
+      batteries: ["Tele", "Töltés alatt", "Üres"],
+      checklist: DEFAULT_CHECK.map((text, i) => ({ id: i + 1, text, done: false }))
     };
 
     function renderNav() {
       const d = document.getElementById("desktopNav");
       const m = document.getElementById("mobileNav");
-      d.innerHTML = TABS.map(t => `<button class="tab-btn ${state.tab===t.id?"active":""}" data-tab="${t.id}">${t.label}</button>`).join("");
-      m.innerHTML = TABS.map(t => `<button class="${state.tab===t.id?"active":""}" data-tab="${t.id}">${t.short}</button>`).join("");
+      d.innerHTML = TABS.map(t => `<button class="tab-btn ${state.tab === t.id ? "active" : ""}" data-tab="${t.id}">${t.label}</button>`).join("");
+      m.innerHTML = TABS.map(t => `<button class="${state.tab === t.id ? "active" : ""}" data-tab="${t.id}">${t.short}</button>`).join("");
       document.querySelectorAll("[data-tab]").forEach(btn => {
         btn.onclick = () => {
           state.tab = btn.dataset.tab;
@@ -919,10 +461,6 @@ index-v3.html
       const [rdx, rdy] = mv.right;
       const lx2 = 62 + ldx, ly2 = 54 + ldy;
       const rx2 = 198 + rdx, ry2 = 54 + rdy;
-      const lAngle = Math.atan2(ldy, ldx);
-      const rAngle = Math.atan2(rdy, rdx);
-      const lHead = `${lx2},${ly2} ${lx2 - 7*Math.cos(lAngle-0.5)},${ly2 - 7*Math.sin(lAngle-0.5)} ${lx2 - 7*Math.cos(lAngle+0.5)},${ly2 - 7*Math.sin(lAngle+0.5)}`;
-      const rHead = `${rx2},${ry2} ${rx2 - 7*Math.cos(rAngle-0.5)},${ry2 - 7*Math.sin(rAngle-0.5)} ${rx2 - 7*Math.cos(rAngle+0.5)},${ry2 - 7*Math.sin(rAngle+0.5)}`;
       return `
         <div class="stick-wrap ${playing ? "playing" : ""}" style="--ldx:${ldx}px;--ldy:${ldy}px;--rdx:${rdx}px;--rdy:${rdy}px;">
           <svg viewBox="0 0 260 112">
@@ -930,11 +468,9 @@ index-v3.html
             <rect x="150" y="12" width="96" height="84" rx="14" fill="#04151d" stroke="#10b981" stroke-opacity="0.45"/>
             <circle cx="62" cy="54" r="24" fill="#092430"/>
             <line x1="62" y1="54" x2="${lx2}" y2="${ly2}" stroke="#7dd3fc" stroke-width="2.5" stroke-linecap="round"/>
-            <polygon points="${lHead}" fill="#7dd3fc"/>
             <circle class="stick-cap stick-cap-left" cx="62" cy="54" r="9" fill="#00d2ff"/>
             <circle cx="198" cy="54" r="24" fill="#092430"/>
             <line x1="198" y1="54" x2="${rx2}" y2="${ry2}" stroke="#6ee7b7" stroke-width="2.5" stroke-linecap="round"/>
-            <polygon points="${rHead}" fill="#6ee7b7"/>
             <circle class="stick-cap stick-cap-right" cx="198" cy="54" r="9" fill="#10b981"/>
             <text x="62" y="108" fill="#7dd3fc" font-size="9" text-anchor="middle">BAL KAR (KÉK)</text>
             <text x="198" y="108" fill="#6ee7b7" font-size="9" text-anchor="middle">JOBB KAR (ZÖLD)</text>
@@ -944,54 +480,31 @@ index-v3.html
 
     function renderMoves() {
       const q = (document.getElementById("moveSearch").value || "").trim().toLowerCase();
-      const cats = ["all", ...MOVE_CATS];
-      document.getElementById("moveFilters").innerHTML = cats.map(c =>
-        `<button class="btn ${state.moveCat===c?"btn-accent":""}" data-cat="${c}">${c==="all"?"Összes":c}</button>`
+      document.getElementById("moveFilters").innerHTML = ["all", ...MOVE_CATS].map(c =>
+        `<button class="btn ${state.moveCat === c ? "btn-accent" : ""}" data-cat="${c}">${c === "all" ? "Összes" : c}</button>`
       ).join("");
-      document.querySelectorAll("[data-cat]").forEach(b => b.onclick = () => { state.moveCat = b.dataset.cat; renderMoves(); });
+      document.querySelectorAll("[data-cat]").forEach(b => {
+        b.onclick = () => { state.moveCat = b.dataset.cat; renderMoves(); };
+      });
       const list = MOVES.filter(x => (state.moveCat === "all" || x.cat === state.moveCat) && (!q || x.title.toLowerCase().includes(q) || x.desc.toLowerCase().includes(q)));
       document.getElementById("movesCount").textContent = `${list.length} mozdulat`;
-      document.getElementById("movesGrid").innerHTML = list.map((mv, idx) => {
-        const isPlaying = state.playingMoveId === mv.id;
+      document.getElementById("movesGrid").innerHTML = list.map(mv => {
+        const playing = state.playingMoveId === mv.id;
         return `
           <article class="card">
             <div class="card-top"><strong>${mv.title}</strong><span class="pill">${mv.cat}</span></div>
-            <div class="svg-frame" style="cursor:pointer" data-modal-move="${idx}">${stickSvg(mv, isPlaying)}</div>
+            <div class="svg-frame">${stickSvg(mv, playing)}</div>
             <p class="muted">${mv.desc}</p>
             <div class="card-actions">
-              <button class="btn ${isPlaying ? "btn-danger" : "btn-accent"}" data-play-move="${mv.id}" type="button">
-                ${isPlaying ? "Leállítás" : "Indítás"}
-              </button>
-              <button class="btn" data-modal-move="${idx}" type="button">Nagyítás</button>
+              <button class="btn ${playing ? "btn-danger" : "btn-accent"}" data-play="${mv.id}" type="button">${playing ? "Leállítás" : "Indítás"}</button>
             </div>
-          </article>
-        `;
+          </article>`;
       }).join("");
-
-      document.querySelectorAll("[data-play-move]").forEach(btn => {
+      document.querySelectorAll("[data-play]").forEach(btn => {
         btn.onclick = () => {
-          const id = Number(btn.dataset.playMove);
+          const id = Number(btn.dataset.play);
           state.playingMoveId = state.playingMoveId === id ? null : id;
           renderMoves();
-        };
-      });
-      document.querySelectorAll("[data-modal-move]").forEach(el => {
-        el.onclick = () => {
-          const mv = list[Number(el.dataset.modalMove)];
-          const isPlaying = state.playingMoveId === mv.id;
-          openModal(
-            mv.title,
-            `<div class="svg-frame">${stickSvg(mv, isPlaying)}</div>
-             <p class="muted" style="margin-top:10px">${mv.desc}</p>
-             <button class="btn ${isPlaying ? "btn-danger" : "btn-accent"}" id="modalPlayBtn" type="button">
-               ${isPlaying ? "Leállítás" : "Indítás"}
-             </button>`
-          );
-          document.getElementById("modalPlayBtn").onclick = () => {
-            state.playingMoveId = state.playingMoveId === mv.id ? null : mv.id;
-            renderMoves();
-            document.getElementById("modalBackdrop").classList.remove("open");
-          };
         };
       });
     }
@@ -1004,84 +517,39 @@ index-v3.html
         <article class="card">
           <div class="card-top"><strong>${s.name}</strong><span class="pill">${s.region}</span></div>
           <div class="advice"><strong>Kontroller-tanács:</strong> ${s.tip}</div>
-        </article>
-      `).join("") || `<p class="muted">Nincs találat.</p>`;
+        </article>`).join("");
     }
 
     function renderDrones() {
       const q = (document.getElementById("droneSearch").value || "").trim().toLowerCase();
       const cat = document.getElementById("droneCat").value;
-      const sort = document.getElementById("droneSort").value;
-      const list = DRONES
-        .filter(d => (cat === "all" || d.cat === cat) && (!q || d.name.toLowerCase().includes(q) || d.note.toLowerCase().includes(q)))
-        .sort((a, b) => sort === "weight" ? a.weight - b.weight : a.name.localeCompare(b.name, "hu"));
-      document.getElementById("dronesCount").textContent = `${list.length} modell`;
-      document.getElementById("dronesGrid").innerHTML = list.map((d) => {
-        const r = getDroneRules(d);
-        return `
-          <article class="card">
-            <div class="card-top">
-              <div>
-                <div style="font-size:19px;font-weight:800;">${d.name}</div>
-                <div class="muted">${d.cat} • ${d.note}</div>
-              </div>
-              <span class="pill pill-green">${d.weight} g</span>
-            </div>
-            <div class="detail-stack">
-              <div class="detail-block">
-                <div class="detail-label">1. Kategória &amp; besorolás</div>
-                <div class="detail-value">${r.classTag}</div>
-              </div>
-              <div class="detail-block">
-                <div class="detail-label">2. Vizsga / képzés (kell-e és milyen?)</div>
-                <div class="detail-value">${r.exam}</div>
-              </div>
-              <div class="detail-block">
-                <div class="detail-label">3. Üzembentartói regisztráció &amp; drón nyilvántartás</div>
-                <div class="detail-value">${r.registration}</div>
-              </div>
-              <div class="detail-block">
-                <div class="detail-label">4. Eseti légtér / hatósági engedély &amp; távolságok</div>
-                <div class="detail-value">${r.permits}</div>
-              </div>
-              <div class="detail-block">
-                <div class="detail-label">5. Biztosítás &amp; egyéb kötelező szabályok</div>
-                <div class="detail-value">${r.insurance} ${r.extra}</div>
-              </div>
-            </div>
-          </article>
-        `;
-      }).join("");
-    }
-
-    function controllerSvg(c) {
-      const lines = c.callouts.map(o => `
-        <line x1="${o.x}" y1="${o.y}" x2="${o.lx+68}" y2="${o.ly+10}" stroke="#00d2ff" stroke-width="1.5" stroke-dasharray="3 2"/>
-        <circle cx="${o.x}" cy="${o.y}" r="3.5" fill="#10b981"/>
-        <rect x="${o.lx}" y="${o.ly}" width="136" height="20" rx="5" fill="#04151d" stroke="#10b981" stroke-width="0.9"/>
-        <text x="${o.lx+6}" y="${o.ly+13}" fill="#ecfdf5" font-size="8.2">${o.text}</text>
-      `).join("");
-      return `
-        <svg viewBox="0 0 380 182">
-          <rect x="64" y="44" width="252" height="90" rx="26" fill="#092430" stroke="#00d2ff" stroke-width="2"/>
-          <circle cx="112" cy="88" r="22" fill="#030d12" stroke="#10b981"/>
-          <circle cx="268" cy="88" r="22" fill="#030d12" stroke="#00d2ff"/>
-          <rect x="152" y="58" width="76" height="44" rx="8" fill="#030d12" stroke="#10b981"/>
-          ${lines}
-        </svg>`;
+      const list = DRONES.filter(d => (cat === "all" || d.cat === cat) && (!q || d.name.toLowerCase().includes(q)));
+      document.getElementById("dronesGrid").innerHTML = list.map(d => `
+        <article class="card">
+          <div class="card-top">
+            <div><div class="text-lg font-extrabold">${d.name}</div><div class="muted">${d.cat}</div></div>
+            <span class="pill pill-green">${d.weight} g</span>
+          </div>
+          <div class="detail-stack">
+            <div class="detail-block"><div class="detail-label">1. Kategória</div><div class="detail-value">${d.classTag}</div></div>
+            <div class="detail-block"><div class="detail-label">2. Vizsga</div><div class="detail-value">${d.exam}</div></div>
+            <div class="detail-block"><div class="detail-label">3. Regisztráció</div><div class="detail-value">${d.reg}</div></div>
+            <div class="detail-block"><div class="detail-label">4. Légtér / Engedély</div><div class="detail-value">${d.permit}</div></div>
+            <div class="detail-block"><div class="detail-label">5. Biztosítás</div><div class="detail-value">${d.ins}</div></div>
+          </div>
+        </article>`).join("");
     }
 
     function renderControllers() {
       document.getElementById("controllersGrid").innerHTML = CONTROLLERS.map((c, i) => `
-        <article class="card" style="cursor:pointer" data-ctrl="${i}">
+        <article class="card cursor-pointer" data-ctrl="${i}">
           <div class="card-top"><strong>${c.name}</strong><span class="pill">${c.badge}</span></div>
-          <div class="svg-frame">${controllerSvg(c)}</div>
-        </article>
-      `).join("");
+          <ul class="muted m-0 pl-5 space-y-1">${c.info.map(x => `<li>${x}</li>`).join("")}</ul>
+        </article>`).join("");
       document.querySelectorAll("[data-ctrl]").forEach(card => {
         card.onclick = () => {
           const c = CONTROLLERS[Number(card.dataset.ctrl)];
-          openModal(c.name, `<div class="svg-frame">${controllerSvg(c)}</div><ul>${c.callouts.map(o => `<li>${o.text}</li>`).join("")}</ul>`);
+          openModal(c.name, `<p class="pill mb-3">${c.badge}</p><ul class="muted pl-5 space-y-2">${c.info.map(x => `<li>${x}</li>`).join("")}</ul>`);
         };
       });
     }
@@ -1089,21 +557,20 @@ index-v3.html
     function renderSetup() {
       const sel = document.getElementById("flightMinSelect");
       sel.value = String(state.flightMin);
-      sel.onchange = () => { state.flightMin = Number(sel.value); saveLocal(); renderSetup(); };
+      sel.onchange = () => { state.flightMin = Number(sel.value); renderSetup(); };
       const fullCount = state.batteries.filter(b => b === "Tele").length;
       document.getElementById("totalFlightEstimate").textContent = `Becsült összes idő: ${fullCount * state.flightMin} perc (${fullCount}/3 tele)`;
       const states = ["Tele", "Töltés alatt", "Üres"];
       document.getElementById("batteryRow").innerHTML = state.batteries.map((st, idx) => `
         <div class="battery-card">
-          <div style="font-weight:700;margin-bottom:6px;">Akksi #${idx + 1}</div>
+          <div class="font-bold mb-1.5">Akksi #${idx + 1}</div>
           <button class="btn" data-bat="${idx}" type="button">${st}</button>
-        </div>
-      `).join("");
+        </div>`).join("");
       document.querySelectorAll("[data-bat]").forEach(b => {
         b.onclick = () => {
           const idx = Number(b.dataset.bat);
           state.batteries[idx] = states[(states.indexOf(state.batteries[idx]) + 1) % states.length];
-          saveLocal(); renderSetup();
+          renderSetup();
         };
       });
       document.getElementById("checklistBox").innerHTML = state.checklist.map(item => `
@@ -1113,343 +580,74 @@ index-v3.html
             <span>${item.text}</span>
           </label>
           <button class="btn btn-danger" data-del="${item.id}" type="button">Törlés</button>
-        </div>
-      `).join("");
+        </div>`).join("");
       document.querySelectorAll("[data-toggle]").forEach(cb => {
         cb.onchange = () => {
           const it = state.checklist.find(x => x.id === Number(cb.dataset.toggle));
-          if (it) { it.done = cb.checked; saveLocal(); renderSetup(); }
+          if (it) { it.done = cb.checked; renderSetup(); }
         };
       });
       document.querySelectorAll("[data-del]").forEach(btn => {
         btn.onclick = () => {
           state.checklist = state.checklist.filter(x => x.id !== Number(btn.dataset.del));
-          saveLocal(); renderSetup();
+          renderSetup();
         };
       });
-    }
-
-    function getCoords() {
-      const presetKey = document.getElementById("wxPlace")?.value || "gps";
-      if (presetKey !== "gps" && WX_PRESETS[presetKey]) {
-        return Promise.resolve(WX_PRESETS[presetKey]);
-      }
-      if (!navigator.geolocation) {
-        return Promise.reject(new Error("A böngésző nem támogatja a GPS-t; válassz várost."));
-      }
-      return new Promise((resolve, reject) => {
-        navigator.geolocation.getCurrentPosition(
-          (pos) => resolve({
-            name: "GPS pozíció",
-            lat: Number(pos.coords.latitude.toFixed(4)),
-            lon: Number(pos.coords.longitude.toFixed(4)),
-            acc: Math.round(pos.coords.accuracy)
-          }),
-          () => reject(new Error("GPS engedély megtagadva — válassz várost a listából.")),
-          { enableHighAccuracy: true, timeout: 8000 }
-        );
-      });
-    }
-
-    function formatClock(isoStr) {
-      if (!isoStr) return "—";
-      const d = new Date(isoStr);
-      if (Number.isNaN(d.getTime())) return String(isoStr).slice(11, 16) || String(isoStr);
-      return d.toLocaleTimeString("hu-HU", { hour: "2-digit", minute: "2-digit" });
-    }
-
-    function pickHourlyIndex(hourly, targetTime) {
-      if (!hourly || !Array.isArray(hourly.time) || !hourly.time.length) return 0;
-      let idx = hourly.time.indexOf(targetTime);
-      if (idx === -1) {
-        const prefix = String(targetTime || "").slice(0, 13);
-        idx = hourly.time.findIndex(t => String(t).startsWith(prefix));
-      }
-      return idx === -1 ? 0 : idx;
-    }
-
-    async function fetchLiveWeather() {
-      const btn = document.getElementById("wxLiveBtn");
-      btn.disabled = true;
-      btn.textContent = "Lekérés...";
-      try {
-        const coords = await getCoords();
-        const url =
-          `https://api.open-meteo.com/v1/forecast?latitude=${coords.lat}&longitude=${coords.lon}` +
-          `&current=temperature_2m,apparent_temperature,relative_humidity_2m,precipitation,cloud_cover,surface_pressure,wind_speed_10m,wind_gusts_10m,wind_direction_10m` +
-          `&hourly=wind_speed_10m,wind_gusts_10m,wind_speed_80m,wind_speed_120m,visibility,uv_index,precipitation` +
-          `&daily=sunrise,sunset,uv_index_max` +
-          `&forecast_days=2&wind_speed_unit=ms&timezone=Europe%2FBudapest`;
-
-        const res = await fetch(url);
-        if (!res.ok) throw new Error(`Open-Meteo hiba (${res.status})`);
-        const data = await res.json();
-        const cur = data.current || {};
-        const hourly = data.hourly || {};
-        const startIdx = pickHourlyIndex(hourly, cur.time);
-        const daily = data.daily || {};
-
-        document.getElementById("wxWind").value = Number(cur.wind_speed_10m ?? 0).toFixed(1);
-        document.getElementById("wxGust").value = Number(cur.wind_gusts_10m ?? 0).toFixed(1);
-        document.getElementById("wxTemp").value = Math.round(cur.temperature_2m ?? 0);
-
-        state.wxMeta = {
-          place: coords.name,
-          lat: data.latitude,
-          lon: data.longitude,
-          acc: coords.acc ?? null,
-          time: cur.time,
-          apparentTemp: cur.apparent_temperature ?? null,
-          humidity: cur.relative_humidity_2m ?? null,
-          pressure: cur.surface_pressure ?? null,
-          windDir: cur.wind_direction_10m ?? null,
-          wind80m: hourly.wind_speed_80m?.[startIdx] ?? null,
-          wind120m: hourly.wind_speed_120m?.[startIdx] ?? null,
-          visibilityM: hourly.visibility?.[startIdx] ?? null,
-          uvIndex: hourly.uv_index?.[startIdx] ?? (Array.isArray(daily.uv_index_max) ? daily.uv_index_max[0] : null),
-          sunrise: Array.isArray(daily.sunrise) ? daily.sunrise[0] : null,
-          sunset: Array.isArray(daily.sunset) ? daily.sunset[0] : null,
-          precip: cur.precipitation ?? 0,
-          clouds: cur.cloud_cover ?? 0
-        };
-
-        const times = Array.isArray(hourly.time) ? hourly.time : [];
-        state.wxHourly24 = times.slice(startIdx, startIdx + 24).map((t, i) => {
-          const idx = startIdx + i;
-          return {
-            time: t,
-            wind10: Number(hourly.wind_speed_10m?.[idx] ?? 0),
-            gust10: Number(hourly.wind_gusts_10m?.[idx] ?? 0),
-            wind80: hourly.wind_speed_80m?.[idx] != null ? Number(hourly.wind_speed_80m[idx]) : null,
-            wind120: hourly.wind_speed_120m?.[idx] != null ? Number(hourly.wind_speed_120m[idx]) : null,
-            uv: hourly.uv_index?.[idx] != null ? Number(hourly.uv_index[idx]) : null,
-            precip: Number(hourly.precipitation?.[idx] ?? 0)
-          };
-        });
-
-        renderWeather();
-      } catch (err) {
-        openModal("Időjárás lekérési hiba", `<p class="muted">${err.message}</p>`);
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "Élő adat (Open-Meteo)";
-      }
     }
 
     function renderWeather() {
-      const box = document.getElementById("weatherGrid");
-      if (!box) return;
       const cls = document.getElementById("wxClass").value;
       const wind = Number(document.getElementById("wxWind").value) || 0;
       const gust = Number(document.getElementById("wxGust").value) || 0;
       const temp = Number(document.getElementById("wxTemp").value) || 0;
-      const m = state.wxMeta;
-      const precip = m?.precip ?? 0;
-
       const limits = cls === "light" ? { warn: 6, stop: 9.5 } : cls === "fpv" ? { warn: 9, stop: 13 } : { warn: 8.5, stop: 12 };
-      const highWind = Math.max(wind, Number(m?.wind80m ?? 0), Number(m?.wind120m ?? 0));
-      const peak = Math.max(wind, gust * 0.85, highWind * 0.75);
+      const peak = Math.max(wind, gust * 0.85);
+      let status = "ZÖLD — Repülhető", pill = "pill-green", note = "Stabil viszonyok, normál manőverek mehetnek.";
+      if (peak >= limits.stop) { status = "PIROS — Ne repülj"; pill = "pill-danger"; note = "Túl erős szél/lökés."; }
+      else if (peak >= limits.warn) { status = "SÁRGA — Óvatosan"; pill = "pill-warn"; note = "Széllel szemben indíts."; }
 
-      let status = "ZÖLD — Repülhető";
-      let pillClass = "pill-green";
-      let note = "Stabil viszonyok, normál manőverek mehetnek.";
-
-      if (precip > 0) {
-        status = "PIROS — Csapadék";
-        pillClass = "pill-danger";
-        note = `Aktív csapadék (${precip} mm): a legtöbb drónnal nem ajánlott felszállni.`;
-      } else if (peak >= limits.stop) {
-        status = "PIROS — Ne repülj";
-        pillClass = "pill-danger";
-        note = "Túl erős szél/lökés (akár magasságban): sodródás és RTH-hiba kockázata.";
-      } else if (peak >= limits.warn) {
-        status = "SÁRGA — Óvatosan";
-        pillClass = "pill-warn";
-        note = "Széllel szemben indíts, figyeld a 80–120 m-es szélnyírást.";
-      }
-
-      const fmtMs = (v) => v == null ? "—" : `${Number(v).toFixed(1)} m/s (${(Number(v) * 3.6).toFixed(1)} km/h)`;
-      const visKm = m?.visibilityM != null ? `${(Number(m.visibilityM) / 1000).toFixed(1)} km` : "—";
-      const metaLine = m
-        ? `Forrás: Open-Meteo • ${m.place} (${m.lat}, ${m.lon})${m.acc ? ` • ±${m.acc} m` : ""} • Idő: ${m.time}`
-        : "Még nincs élő lekérés — kattints az „Élő adat (Open-Meteo)” gombra a napkelte/napnyugta, UV, magassági szél és 24 órás bontás betöltéséhez.";
-
-      const hourlyHtml = state.wxHourly24.length
-        ? state.wxHourly24.map((h) => {
-            const hHigh = Math.max(h.wind10, h.wind80 ?? 0, h.wind120 ?? 0);
-            const hPeak = Math.max(h.wind10, h.gust10 * 0.85, hHigh * 0.75);
-            let hBadge = "ZÖLD", hCls = "pill-green", barCls = "";
-            if (h.precip > 0 || hPeak >= limits.stop) {
-              hBadge = h.precip > 0 ? "CSAPADÉK" : "PIROS";
-              hCls = "pill-danger"; barCls = "danger";
-            } else if (hPeak >= limits.warn) {
-              hBadge = "SÁRGA";
-              hCls = "pill-warn"; barCls = "warn";
-            }
-            const pct = Math.min(100, Math.round((Math.max(h.gust10, hHigh) / 18) * 100));
-            return `
-              <div class="hour-card">
-                <div class="hour-head">
-                  <div class="hour-time">${formatClock(h.time)}</div>
-                  <span class="pill ${hCls}">${hBadge}</span>
-                </div>
-                <div class="bar-track"><div class="bar-fill ${barCls}" style="width:${pct}%"></div></div>
-                <div class="detail-stack">
-                  <div class="detail-block">
-                    <div class="detail-label">10 m átlagszél / széllökés</div>
-                    <div class="detail-value">${h.wind10.toFixed(1)} m/s (${(h.wind10*3.6).toFixed(1)} km/h) • Lökés: ${h.gust10.toFixed(1)} m/s</div>
-                  </div>
-                  <div class="detail-block">
-                    <div class="detail-label">80 m &amp; 120 m magassági szél</div>
-                    <div class="detail-value">80 m: ${fmtMs(h.wind80)} • 120 m: ${fmtMs(h.wind120)}</div>
-                  </div>
-                  <div class="detail-block">
-                    <div class="detail-label">UV-index &amp; Csapadék</div>
-                    <div class="detail-value">UV: ${h.uv != null ? h.uv.toFixed(1) : "—"} • Csapadék: ${h.precip.toFixed(1)} mm</div>
-                  </div>
-                </div>
-              </div>
-            `;
-          }).join("")
-        : `<div class="card"><div class="muted">A 24 órás bontás az „Élő adat (Open-Meteo)” gomb megnyomása után jelenik meg itt, egymás alatt.</div></div>`;
-
-      box.innerHTML = `
+      document.getElementById("weatherGrid").innerHTML = `
         <article class="card">
           <div class="card-top">
-            <div>
-              <div style="font-size:18px;font-weight:800;">Aktuális Repülési Státusz</div>
-              <div class="muted" style="font-size:12.5px;">${metaLine}</div>
-            </div>
-            <span class="pill ${pillClass}">${status}</span>
+            <div><div class="text-lg font-extrabold">Aktuális Repülési Státusz</div><div class="muted">${temp} °C • 10 m szél: ${wind.toFixed(1)} m/s • Lökés: ${gust.toFixed(1)} m/s</div></div>
+            <span class="pill ${pill}">${status}</span>
           </div>
           <div class="advice">${note}</div>
-          <div class="detail-stack">
-            <div class="detail-block"><div class="detail-label">Átlagszél (10 m)</div><div class="detail-value">${fmtMs(wind)}</div></div>
-            <div class="detail-block"><div class="detail-label">Széllökés (10 m)</div><div class="detail-value">${gust.toFixed(1)} m/s (${(gust * 3.6).toFixed(1)} km/h)</div></div>
-            <div class="detail-block"><div class="detail-label">Szél 80 m magasságban</div><div class="detail-value">${fmtMs(m?.wind80m)}</div></div>
-            <div class="detail-block"><div class="detail-label">Szél 120 m magasságban</div><div class="detail-value">${fmtMs(m?.wind120m)}</div></div>
-            <div class="detail-block"><div class="detail-label">Szélirány</div><div class="detail-value">${m?.windDir != null ? `${Math.round(m.windDir)}°` : "—"}</div></div>
-            <div class="detail-block"><div class="detail-label">Csapadék</div><div class="detail-value">${precip.toFixed(1)} mm</div></div>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card-top">
-            <div style="font-size:18px;font-weight:800;">Nap, UV &amp; Légköri Adatok</div>
-            <span class="pill pill-green">${temp} °C</span>
-          </div>
-          <div class="detail-stack">
-            <div class="detail-block"><div class="detail-label">Napkelte</div><div class="detail-value">${formatClock(m?.sunrise)}</div></div>
-            <div class="detail-block"><div class="detail-label">Napnyugta</div><div class="detail-value">${formatClock(m?.sunset)}</div></div>
-            <div class="detail-block"><div class="detail-label">UV-index</div><div class="detail-value">${m?.uvIndex != null ? Number(m.uvIndex).toFixed(1) : "—"}</div></div>
-            <div class="detail-block"><div class="detail-label">Hőérzet</div><div class="detail-value">${m?.apparentTemp != null ? `${Math.round(m.apparentTemp)} °C` : "—"}</div></div>
-            <div class="detail-block"><div class="detail-label">Páratartalom</div><div class="detail-value">${m?.humidity != null ? `${Math.round(m.humidity)}%` : "—"}</div></div>
-            <div class="detail-block"><div class="detail-label">Felhőzet</div><div class="detail-value">${m?.clouds != null ? `${Math.round(m.clouds)}%` : "—"}</div></div>
-            <div class="detail-block"><div class="detail-label">Légnyomás</div><div class="detail-value">${m?.pressure != null ? `${Math.round(m.pressure)} hPa` : "—"}</div></div>
-            <div class="detail-block"><div class="detail-label">Láthatóság</div><div class="detail-value">${visKm}</div></div>
-          </div>
-          <div class="advice">${temp < 5 ? "Hideg van: az akksi feszültsége gyorsabban eshet, melegítsd elő." : "A 80–120 m-es szél az Open-Meteo órás modelljéből jön, nem külön anemométerből."}</div>
-        </article>
-
-        <div style="margin-top:8px;">
-          <h2 style="margin:0 0 12px;font-size:20px;">Következő 24 óra — Óránkénti szél &amp; UV bontás</h2>
-          <div class="stack-list">${hourlyHtml}</div>
-        </div>
-      `;
-    }
-
-    async function loadDailyNews() {
-      const today = new Date().toISOString().slice(0, 10);
-      if (state.remoteNews.fetchedDay === today && state.remoteNews.items?.length) {
-        renderNews();
-        return;
-      }
-      try {
-        const res = await fetch("./news.json", { cache: "no-store" });
-        if (!res.ok) throw new Error("no feed");
-        const data = await res.json();
-        const items = Array.isArray(data) ? data : (data.items || []);
-        if (!items.length) throw new Error("empty");
-        state.remoteNews = { fetchedDay: today, updatedAt: data.updatedAt || today, items };
-      } catch {
-        state.remoteNews = { fetchedDay: today, updatedAt: "Napi drónos hírfolyam", items: [] };
-      }
-      saveLocal();
-      renderNews();
+        </article>`;
     }
 
     function renderNews() {
-      const heroBox = document.getElementById("newsHeroGrid");
-      const gridBox = document.getElementById("newsGrid");
-      const metaBox = document.getElementById("newsMeta");
-      if (!heroBox || !gridBox) return;
-
-      const list = state.remoteNews.items?.length ? state.remoteNews.items : DEFAULT_NEWS;
-      if (metaBox) {
-        metaBox.textContent = `${state.remoteNews.updatedAt || "Napi drónos hírfolyam"} • ${list.length} hír`;
-      }
-
-      const [lead, ...rest] = list;
-      const pillCls = (c) => c === "Szigorítás" ? "pill-danger" : c === "Újdonság" ? "pill-green" : "pill-warn";
-
-      heroBox.innerHTML = `
-        <article class="msn-hero-card" data-news-id="${lead.id}">
+      const [lead, ...rest] = NEWS;
+      const pillCls = c => c === "Szigorítás" ? "pill-danger" : c === "Újdonság" ? "pill-green" : "pill-warn";
+      document.getElementById("newsHeroGrid").innerHTML = `
+        <article class="msn-hero-card" data-news="${lead.id}">
           <div><span class="pill ${pillCls(lead.cat)}">${lead.cat}</span></div>
-          <div style="font-size:24px;font-weight:900;line-height:1.2;">${lead.title}</div>
-          <div class="muted">${lead.source || "AeroSpot"} • ${lead.age || "Friss"}</div>
-          <div style="font-size:14.5px;color:#d1fae5;line-height:1.45;">${lead.summary}</div>
+          <div class="text-2xl font-black leading-tight">${lead.title}</div>
+          <div class="muted">${lead.source} • ${lead.age}</div>
+          <div class="text-sm text-emerald-100">${lead.summary}</div>
         </article>
         <div class="msn-side">
           <div class="msn-widget">
-            <div style="font-weight:800;">Összesített hírstatisztika</div>
-            <div class="muted">Összesen: <strong>${list.length}</strong> • Szigorítás: <strong>${list.filter(x => x.cat === "Szigorítás").length}</strong> • Újdonság: <strong>${list.filter(x => x.cat === "Újdonság").length}</strong></div>
+            <div class="font-bold">Hírstatisztika</div>
+            <div class="muted">Összesen: <strong>${NEWS.length}</strong> • Szigorítás: <strong>1</strong> • Újdonság: <strong>1</strong></div>
           </div>
           <div class="msn-widget">
-            <div style="font-weight:800;">Gyors ellenőrzés</div>
-            <div class="muted">Indulás előtt: azonosító, Remote ID, 120 m limit és eseti légtér.</div>
+            <div class="font-bold">Gyors ellenőrzés</div>
+            <div class="muted">Azonosító, Remote ID, 120 m limit és eseti légtér.</div>
           </div>
-        </div>
-      `;
-
-      gridBox.innerHTML = rest.map(n => `
-        <article class="msn-card" data-news-id="${n.id}">
-          <div class="msn-thumb">
-            <span class="pill ${pillCls(n.cat)}">${n.cat}</span>
-            <span class="muted" style="font-size:12px;">${n.age || ""}</span>
-          </div>
-          <div class="msn-body">
-            <div class="muted" style="font-size:12px;">${n.source || "AeroSpot"}</div>
-            <div class="msn-title">${n.title}</div>
-            <div class="muted" style="font-size:13px;">${n.summary}</div>
-          </div>
-        </article>
-      `).join("");
-
-      document.querySelectorAll("[data-news-id]").forEach(el => {
+        </div>`;
+      document.getElementById("newsGrid").innerHTML = rest.map(n => `
+        <article class="msn-card" data-news="${n.id}">
+          <div class="msn-thumb"><span class="pill ${pillCls(n.cat)}">${n.cat}</span><span class="muted text-xs">${n.age}</span></div>
+          <div class="msn-body"><div class="msn-title">${n.title}</div><div class="muted text-xs">${n.summary}</div></div>
+        </article>`).join("");
+      document.querySelectorAll("[data-news]").forEach(el => {
         el.onclick = () => {
-          const item = list.find(x => String(x.id) === String(el.dataset.newsId));
-          if (!item) return;
-          openModal(
-            item.title,
-            `<p class="muted">${item.source || "AeroSpot"} • ${item.cat} • ${item.age || ""}</p>
-             <p style="line-height:1.6;">${item.summary}</p>`
-          );
+          const item = NEWS.find(x => String(x.id) === String(el.dataset.news));
+          if (item) openModal(item.title, `<p class="muted mb-2">${item.source} • ${item.cat} • ${item.age}</p><p>${item.summary}</p>`);
         };
       });
     }
-
-    document.getElementById("addCheckBtn").onclick = () => {
-      const inp = document.getElementById("newCheckInput");
-      const val = inp.value.trim();
-      if (!val) return;
-      state.checklist.push({ id: Date.now(), text: val, done: false });
-      inp.value = "";
-      saveLocal(); renderSetup();
-    };
-    document.getElementById("resetCheckBtn").onclick = () => {
-      state.checklist = DEFAULT_CHECKLIST.map((t, i) => ({ id: Date.now() + i, text: t, done: false }));
-      saveLocal(); renderSetup();
-    };
 
     function openModal(title, html) {
       document.getElementById("modalTitle").textContent = title;
@@ -1459,31 +657,46 @@ index-v3.html
     document.getElementById("modalClose").onclick = () => document.getElementById("modalBackdrop").classList.remove("open");
     document.getElementById("modalBackdrop").onclick = e => { if (e.target.id === "modalBackdrop") e.currentTarget.classList.remove("open"); };
 
+    document.getElementById("installBtn").onclick = () => {
+      openModal(
+        "AeroSpot telepítése",
+        `<p class="muted mb-3">Így tudod appként telepíteni a böngészőből:</p>
+         <ul class="muted space-y-2 pl-5 list-disc">
+           <li><strong>Windows (Chrome / Edge):</strong> jobb felső <strong>⋮</strong> menü → <em>Mentés és megosztás</em> → <strong>Az AeroSpot telepítése</strong>.</li>
+           <li><strong>Android (Chrome):</strong> jobb felső <strong>⋮</strong> menü → <strong>Hozzáadás a kezdőképernyőhöz</strong>.</li>
+           <li><strong>iPhone (Safari):</strong> Megosztás ikon → <strong>Főképernyőhöz adás</strong>.</li>
+         </ul>`
+      );
+    };
+
+    document.getElementById("logoutBtn").onclick = () => {
+      state.signedIn = !state.signedIn;
+      document.getElementById("authStatus").textContent = state.signedIn ? "Jó Hellkap" : "Helyi mód";
+      document.getElementById("logoutBtn").textContent = state.signedIn ? "Kilépés" : "Belépés";
+    };
+
+    document.getElementById("addCheckBtn").onclick = () => {
+      const inp = document.getElementById("newCheckInput");
+      if (!inp.value.trim()) return;
+      state.checklist.push({ id: Date.now(), text: inp.value.trim(), done: false });
+      inp.value = "";
+      renderSetup();
+    };
+    document.getElementById("resetCheckBtn").onclick = () => {
+      state.checklist = DEFAULT_CHECK.map((text, i) => ({ id: Date.now() + i, text, done: false }));
+      renderSetup();
+    };
+
     document.getElementById("moveSearch").oninput = renderMoves;
     document.getElementById("spotSearch").oninput = renderSpots;
     document.getElementById("spotRegion").onchange = renderSpots;
     document.getElementById("droneSearch").oninput = renderDrones;
     document.getElementById("droneCat").onchange = renderDrones;
-    document.getElementById("droneSort").onchange = renderDrones;
-    document.getElementById("wxLiveBtn").onclick = fetchLiveWeather;
     document.getElementById("wxClass").onchange = renderWeather;
     document.getElementById("wxWind").oninput = renderWeather;
     document.getElementById("wxGust").oninput = renderWeather;
     document.getElementById("wxTemp").oninput = renderWeather;
 
-    document.getElementById("logoutBtn").onclick = () => {
-      state.authUser = null;
-      state.authToken = null;
-      saveLocal();
-      if (window.google?.accounts?.id) {
-        window.google.accounts.id.disableAutoSelect();
-      }
-      renderAuthUI();
-      initGoogleAuth();
-    };
-
-    renderAuthUI();
-    initGoogleAuth();
     renderNav();
     renderMoves();
     renderSpots();
@@ -1491,70 +704,7 @@ index-v3.html
     renderControllers();
     renderSetup();
     renderWeather();
-    loadDailyNews();
-  </script>
-  <script>
-    let deferredInstallPrompt = null;
-    const installBtn = document.getElementById("installBtn");
-
-    function isStandaloneMode() {
-      return window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
-    }
-
-    function updateInstallButton() {
-      if (!installBtn) return;
-      if (isStandaloneMode()) {
-        installBtn.style.display = "none";
-        return;
-      }
-      installBtn.style.display = "inline-block";
-    }
-
-    window.addEventListener("beforeinstallprompt", (e) => {
-      e.preventDefault();
-      deferredInstallPrompt = e;
-      updateInstallButton();
-    });
-
-    window.addEventListener("appinstalled", () => {
-      deferredInstallPrompt = null;
-      if (installBtn) installBtn.style.display = "none";
-    });
-
-    if (installBtn) {
-      updateInstallButton();
-      window.addEventListener("load", updateInstallButton);
-      installBtn.addEventListener("click", async () => {
-        if (deferredInstallPrompt) {
-          deferredInstallPrompt.prompt();
-          await deferredInstallPrompt.userChoice.catch(() => {});
-          deferredInstallPrompt = null;
-          updateInstallButton();
-          return;
-        }
-        const backdrop = document.getElementById("modalBackdrop");
-        const titleEl = document.getElementById("modalTitle");
-        const bodyEl = document.getElementById("modalBody");
-        if (backdrop && titleEl && bodyEl) {
-          titleEl.textContent = "AeroSpot telepítése";
-          bodyEl.innerHTML =
-            "<p class='muted'>Ha nem ugrott fel azonnal a telepítőablak:</p>" +
-            "<ul class='muted' style='line-height:1.7;'>" +
-            "<li><strong>Windows (Chrome / Edge):</strong> jobb felső <strong>⋮</strong> menü → <em>Mentés és megosztás</em> (vagy <em>Alkalmazások</em>) → <strong>Az AeroSpot telepítése</strong>.</li>" +
-            "<li><strong>Android (Chrome):</strong> jobb felső <strong>⋮</strong> menü → <strong>Hozzáadás a kezdőképernyőhöz</strong> / <em>Alkalmazás telepítése</em>.</li>" +
-            "<li><strong>iPhone (Safari):</strong> Megosztás ikon → <strong>Főképernyőhöz adás</strong>.</li>" +
-            "</ul>";
-          backdrop.classList.add("open");
-        }
-      });
-    }
-
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js", { scope: "/areospot/" }).catch(() => {});
-      });
-    }
+    renderNews();
   </script>
 </body>
 </html>
-index-v3.html megjelenítése.
