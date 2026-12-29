@@ -1,4 +1,4 @@
-index-pwa-v2.html
+index-pwa-v3.html
 100%
 <!DOCTYPE html>
 <html lang="hu">
@@ -334,7 +334,6 @@ index-pwa-v2.html
         <span id="authStatus" class="muted">Helyi mód</span>
         <div id="g_id_signin"></div>
         <button class="btn btn-accent" id="loginBtn" type="button" style="display:none;">Google belépés</button>
-        <button class="btn btn-accent" id="installBtn" type="button" style="display:none;">App letöltése</button>
         <button class="btn" id="logoutBtn" type="button" style="display:none;">Kilépés</button>
       </div>
     </div>
@@ -903,8 +902,11 @@ index-pwa-v2.html
     function renderNav() {
       const d = document.getElementById("desktopNav");
       const m = document.getElementById("mobileNav");
-      d.innerHTML = TABS.map(t => `<button class="tab-btn ${state.tab===t.id?"active":""}" data-tab="${t.id}">${t.label}</button>`).join("");
+      const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+      const installTabHtml = isStandalone ? "" : `<button class="tab-btn" id="installBtn" type="button" style="color:var(--accent);border-color:rgba(0,210,255,0.35);">App letöltése</button>`;
+      d.innerHTML = TABS.map(t => `<button class="tab-btn ${state.tab===t.id?"active":""}" data-tab="${t.id}">${t.label}</button>`).join("") + installTabHtml;
       m.innerHTML = TABS.map(t => `<button class="${state.tab===t.id?"active":""}" data-tab="${t.id}">${t.short}</button>`).join("");
+      bindInstallButton();
       document.querySelectorAll("[data-tab]").forEach(btn => {
         btn.onclick = () => {
           state.tab = btn.dataset.tab;
@@ -1495,35 +1497,22 @@ index-pwa-v2.html
   </script>
   <script>
     let deferredInstallPrompt = null;
-    const installBtn = document.getElementById("installBtn");
 
     function isStandaloneMode() {
       return window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
     }
 
     function updateInstallButton() {
-      if (!installBtn) return;
-      if (isStandaloneMode()) {
-        installBtn.style.display = "none";
-        return;
-      }
-      installBtn.style.display = "inline-block";
+      const btn = document.getElementById("installBtn");
+      if (!btn) return;
+      btn.style.display = isStandaloneMode() ? "none" : "inline-block";
     }
 
-    window.addEventListener("beforeinstallprompt", (e) => {
-      e.preventDefault();
-      deferredInstallPrompt = e;
+    function bindInstallButton() {
+      const btn = document.getElementById("installBtn");
+      if (!btn) return;
       updateInstallButton();
-    });
-
-    window.addEventListener("appinstalled", () => {
-      deferredInstallPrompt = null;
-      if (installBtn) installBtn.style.display = "none";
-    });
-
-    if (installBtn) {
-      updateInstallButton();
-      installBtn.addEventListener("click", async () => {
+      btn.onclick = async () => {
         if (deferredInstallPrompt) {
           deferredInstallPrompt.prompt();
           await deferredInstallPrompt.userChoice.catch(() => {});
@@ -1545,8 +1534,21 @@ index-pwa-v2.html
             "</ul>";
           backdrop.classList.add("open");
         }
-      });
+      };
     }
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      updateInstallButton();
+    });
+
+    window.addEventListener("appinstalled", () => {
+      deferredInstallPrompt = null;
+      updateInstallButton();
+    });
+
+    bindInstallButton();
 
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
@@ -1556,4 +1558,4 @@ index-pwa-v2.html
   </script>
 </body>
 </html>
-index-pwa-v2.html megjelenítése.
+index-pwa-v3.html megjelenítése.
