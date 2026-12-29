@@ -1,3 +1,5 @@
+index-pwa.html
+100%
 <!DOCTYPE html>
 <html lang="hu">
 <head>
@@ -298,6 +300,11 @@
       .nav-mobile { display: grid; }
     }
   </style>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#030d12" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="AeroSpot" />
 </head>
 <body>
   <header>
@@ -1485,5 +1492,13 @@
     renderWeather();
     loadDailyNews();
   </script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js", { scope: "/areospot/" }).catch(() => {});
+      });
+    }
+  </script>
 </body>
 </html>
+index-pwa.html megjelenítése.
