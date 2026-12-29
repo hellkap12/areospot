@@ -1,4 +1,4 @@
-index-pwa.html
+index-pwa-v2.html
 100%
 <!DOCTYPE html>
 <html lang="hu">
@@ -334,6 +334,7 @@ index-pwa.html
         <span id="authStatus" class="muted">Helyi mód</span>
         <div id="g_id_signin"></div>
         <button class="btn btn-accent" id="loginBtn" type="button" style="display:none;">Google belépés</button>
+        <button class="btn btn-accent" id="installBtn" type="button" style="display:none;">App letöltése</button>
         <button class="btn" id="logoutBtn" type="button" style="display:none;">Kilépés</button>
       </div>
     </div>
@@ -1493,6 +1494,60 @@ index-pwa.html
     loadDailyNews();
   </script>
   <script>
+    let deferredInstallPrompt = null;
+    const installBtn = document.getElementById("installBtn");
+
+    function isStandaloneMode() {
+      return window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+    }
+
+    function updateInstallButton() {
+      if (!installBtn) return;
+      if (isStandaloneMode()) {
+        installBtn.style.display = "none";
+        return;
+      }
+      installBtn.style.display = "inline-block";
+    }
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      updateInstallButton();
+    });
+
+    window.addEventListener("appinstalled", () => {
+      deferredInstallPrompt = null;
+      if (installBtn) installBtn.style.display = "none";
+    });
+
+    if (installBtn) {
+      updateInstallButton();
+      installBtn.addEventListener("click", async () => {
+        if (deferredInstallPrompt) {
+          deferredInstallPrompt.prompt();
+          await deferredInstallPrompt.userChoice.catch(() => {});
+          deferredInstallPrompt = null;
+          updateInstallButton();
+          return;
+        }
+        const backdrop = document.getElementById("modalBackdrop");
+        const titleEl = document.getElementById("modalTitle");
+        const bodyEl = document.getElementById("modalBody");
+        if (backdrop && titleEl && bodyEl) {
+          titleEl.textContent = "AeroSpot telepítése";
+          bodyEl.innerHTML =
+            "<p class='muted'>Ha nem ugrott fel azonnal a telepítőablak:</p>" +
+            "<ul class='muted' style='line-height:1.7;'>" +
+            "<li><strong>Windows (Chrome / Edge):</strong> jobb felső <strong>⋮</strong> menü → <em>Mentés és megosztás</em> (vagy <em>Alkalmazások</em>) → <strong>Az AeroSpot telepítése</strong>.</li>" +
+            "<li><strong>Android (Chrome):</strong> jobb felső <strong>⋮</strong> menü → <strong>Hozzáadás a kezdőképernyőhöz</strong> / <em>Alkalmazás telepítése</em>.</li>" +
+            "<li><strong>iPhone (Safari):</strong> Megosztás ikon → <strong>Főképernyőhöz adás</strong>.</li>" +
+            "</ul>";
+          backdrop.classList.add("open");
+        }
+      });
+    }
+
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
         navigator.serviceWorker.register("./sw.js", { scope: "/areospot/" }).catch(() => {});
@@ -1501,4 +1556,4 @@ index-pwa.html
   </script>
 </body>
 </html>
-index-pwa.html megjelenítése.
+index-pwa-v2.html megjelenítése.
