@@ -1,0 +1,9 @@
+{
+  "name": "AeroSpot",
+  "short_name": "AeroSpot",
+  "start_url": "/areospot/",
+  "scope": "/areospot/",
+  "display": "standalone",
+  "background_color": "#030d12",
+  "theme_color": "#030d12"
+}
