@@ -1,5 +1,5 @@
 {
-  "updatedAt": "Frissítve: 2026-12-30",
+  "updatedAt": "Frissítve: 2026-12-31",
   "items": [
     {
       "id": 1,
@@ -99,6 +99,38 @@
     },
     {
       "id": 13,
+      "cat": "Légtér",
+      "source": "DroneDJ",
+      "age": "Ma",
+      "title": "DJI says goodbye to four drones that changed commercial flying",
+      "summary": "Some DJI drones are remembered for changing the way people fly. Others are remembered for changing the way entire industries work. The Phantom 4 RTK, Phantom 4 Multispectral, and Mavic 2 Enterprise Advanced belong firmly in the second categ..."
+    },
+    {
+      "id": 14,
+      "cat": "Újdonság",
+      "source": "DroneDJ",
+      "age": "Ma",
+      "title": "The FCC just closed another door for DJI-linked drones in the US",
+      "summary": "The US drone market is facing another shake-up, and this time, the Federal Communications Commission (FCC) is going after more than just DJI-branded products. Nine companies that the agency identifies as sellers of rebranded DJI equipment a..."
+    },
+    {
+      "id": 15,
+      "cat": "Újdonság",
+      "source": "DroneDJ",
+      "age": "Ma",
+      "title": "DJI Mini 5 Pro owners, it’s time for a software check",
+      "summary": "The DJI Mini 5 Pro has raised the bar for what pilots can expect from a compact camera drone. A 1-inch CMOS sensor, 50MP still photography, 4K/120fps video, omnidirectional obstacle sensing and intelligent tracking make it a seriously capab..."
+    },
+    {
+      "id": 16,
+      "cat": "Újdonság",
+      "source": "DroneDJ",
+      "age": "Ma",
+      "title": "Insta360 Toast gives your favorite photos a tiny new home",
+      "summary": "For drone pilots and photography enthusiasts, capturing a spectacular shot is only half the fun. The other half is finding ways to revisit it, share it, and show it off. After all, what’s the point of that incredible aerial sunset, mountain..."
+    },
+    {
+      "id": 17,
       "cat": "Újdonság",
       "source": "DroneDJ",
       "age": "Ma",
@@ -106,7 +138,7 @@
       "summary": "DJI has rolled out a new firmware update for its Dock 4 automated drone system, but don’t expect a long list of new features this time. The December release is primarily focused on bringing relevant system features in line with local regula..."
     },
     {
-      "id": 14,
+      "id": 18,
       "cat": "Újdonság",
       "source": "DroneDJ",
       "age": "Ma",
@@ -114,7 +146,7 @@
       "summary": "DJI is rolling out a new firmware update for its Osmo Nano wearable camera, bringing a couple of small but practical changes that give users more control over how they operate the camera and manage stored footage. more…"
     },
     {
-      "id": 15,
+      "id": 19,
       "cat": "Újdonság",
       "source": "DroneDJ",
       "age": "Ma",
@@ -122,15 +154,7 @@
       "summary": "DJI has rolled out a new firmware update for its Neo 2 drone, bringing along updated software for several compatible controllers, first-person view (FPV) goggles, and the DJI Fly app. more…"
     },
     {
-      "id": 16,
-      "cat": "Újdonság",
-      "source": "DroneDJ",
-      "age": "Ma",
-      "title": "DJI backs proposed European Trusted Drone Label, calls for evidence-based security standards",
-      "summary": "DJI is throwing its support behind a proposed European cybersecurity certification framework for drones, arguing that security standards should be based on independently verifiable evidence rather than a manufacturer’s reputation or country..."
-    },
-    {
-      "id": 17,
+      "id": 20,
       "cat": "Újdonság",
       "source": "DroneDJ",
       "age": "Ma",
@@ -138,7 +162,15 @@
       "summary": "DJI is giving drone photographers and video creators another reason to take their cameras out of storage. The company has opened submissions for the 12th Annual SkyPixel Photo and Video Contest, with more than $260,000 in prizes up for grab..."
     },
     {
-      "id": 18,
+      "id": 21,
+      "cat": "Újdonság",
+      "source": "DroneDJ",
+      "age": "Ma",
+      "title": "DJI backs proposed European Trusted Drone Label, calls for evidence-based security standards",
+      "summary": "DJI is throwing its support behind a proposed European cybersecurity certification framework for drones, arguing that security standards should be based on independently verifiable evidence rather than a manufacturer’s reputation or country..."
+    },
+    {
+      "id": 22,
       "cat": "Újdonság",
       "source": "DroneDJ",
       "age": "Ma",
@@ -146,7 +178,7 @@
       "summary": "BRINC is bringing automated battery swapping to its Responder DFR drones, promising to keep them available for emergency calls 96% of the time. The new RoboSwap system replaces a depleted battery with a fresh one in less than 90 seconds, an..."
     },
     {
-      "id": 19,
+      "id": 23,
       "cat": "Újdonság",
       "source": "DroneDJ",
       "age": "Ma",
@@ -154,7 +186,7 @@
       "summary": "DJI has a new smartphone gimbal, and it’s getting considerably better at keeping people in the frame. The company has unveiled the Osmo Mobile 9 in China, introducing upgraded subject tracking, the ability to follow groups of up to eight pe..."
     },
     {
-      "id": 20,
+      "id": 24,
       "cat": "Újdonság",
       "source": "DroneDJ",
       "age": "Ma",
@@ -162,39 +194,39 @@
       "summary": "Cyberhawk has secured a nationwide Federal Aviation Administration (FAA) waiver that allows a single remote pilot to operate up to four autonomous inspection drones simultaneously, opening the door to more scalable infrastructure inspection..."
     },
     {
-      "id": 21,
-      "cat": "Újdonság",
-      "source": "DroneDJ",
-      "age": "Ma",
-      "title": "AVSS lands $7.6 million deal for Canadian military drone system",
-      "summary": "Canadian drone manufacturer AVSS is expanding its manufacturing ambitions after securing a $7.6 million contract to produce its Flying Beehive drone system at scale for the Canadian Department of National Defence and Canadian Armed Forces. ..."
-    },
-    {
-      "id": 22,
-      "cat": "Újdonság",
-      "source": "DroneDJ",
-      "age": "Ma",
-      "title": "Amazon partners with Zipline to bring drone deliveries nationwide",
-      "summary": "Zipline is teaming up with Amazon to bring drone delivery to more customers across the US, potentially making it possible to receive eligible Amazon orders in minutes rather than hours or days. more…"
-    },
-    {
-      "id": 23,
-      "cat": "Újdonság",
-      "source": "DroneDJ",
-      "age": "Ma",
-      "title": "Axon says police drones are cutting response times by 65%",
-      "summary": "Axon is seeing growing adoption of its Drone as First Responder (DFR) technology across the US, with hundreds of public safety agencies now using drone programs powered by Skydio. The company says these deployments have helped reduce priori..."
-    },
-    {
-      "id": 24,
-      "cat": "Újdonság",
-      "source": "DroneDJ",
-      "age": "Ma",
-      "title": "Ruko is bringing 8K drone, new pocket gimbal camera to CES 2027",
-      "summary": "Consumer drone maker Ruko is heading to CES 2027 with two products that put the spotlight on its growing imaging ambitions: the F11PRO 2 Plus (RC4) drone and an all-new pocket gimbal camera making its global debut. more…"
-    },
-    {
       "id": 25,
+      "cat": "Légtér",
+      "source": "sUAS News",
+      "age": "Ma",
+      "title": "2026 – The Year Everyone Became a Drone Expert (Apparently, owning a drone was optional)",
+      "summary": "While overnight \"drone experts\" dominated 2026 headlines, the commercial industry quietly delivered record results. Flyby Guys reflects on public misconceptions, temporary airspace challenges, a 3,000-mission year with just six pilots, and ..."
+    },
+    {
+      "id": 26,
+      "cat": "Újdonság",
+      "source": "sUAS News",
+      "age": "Ma",
+      "title": "Amazon Patents Delivery Drone Failover System While Rivals Already Fly Nine-Core CubePilot Setups",
+      "summary": "Amazon has been granted US patent 12,844,308 B1 for a three-lane backup flight computer architecture designed to safely land a Prime Air delivery drone if its primary brain locks up. While sensible engineering, commercial operators like Man..."
+    },
+    {
+      "id": 27,
+      "cat": "Szigorítás",
+      "source": "sUAS News",
+      "age": "Ma",
+      "title": "OpenPlaceRules Launches Open Registry for Local Drone Flight Rules",
+      "summary": "Airspace apps don't always show ground-level drone rules buried on park websites, stadium banned-item lists, or campus policies. OpenPlaceRules brings these published local restrictions together in a free, open registry covering more than 1..."
+    },
+    {
+      "id": 28,
+      "cat": "Újdonság",
+      "source": "sUAS News",
+      "age": "Ma",
+      "title": "Brazilian platform flagged tankers over the Caribbean 40 minutes before Trump ordered the Cuba strike",
+      "summary": "Brazilian platform Lumantir logged unusual US military tanker activity over the Caribbean 40 minutes before President Trump ordered the December 28 F-35 strike on a Havana Bay shipyard. Post-strike satellite reflectance analysis confirmed d..."
+    },
+    {
+      "id": 29,
       "cat": "Újdonság",
       "source": "sUAS News",
       "age": "Ma",
@@ -202,7 +234,7 @@
       "summary": "Ondas Inc. has secured a $15 million follow-on order for IRONWAVE, its containerized ground-and-aerial robotic system built to support frontline maneuver forces and reduce soldier exposure. Following hundreds of operational missions, delive..."
     },
     {
-      "id": 26,
+      "id": 30,
       "cat": "Újdonság",
       "source": "sUAS News",
       "age": "Ma",
@@ -210,7 +242,7 @@
       "summary": "Flying an inspection drone into tunnels, mines, or steel tanks often kills the radio link, while dragging a tether adds heavy corner friction. OPTYRON has launched free browser calculators comparing cable-pull drag against onboard fibre-opt..."
     },
     {
-      "id": 27,
+      "id": 31,
       "cat": "Jogszabály",
       "source": "sUAS News",
       "age": "Ma",
@@ -218,7 +250,7 @@
       "summary": "After nearly 11 years of pioneering unmanned traffic management, Polish UTM company Droneradar is concluding operations in 2026. Founder Paweł Korzec reflects on co-developing PansaUTM, shaping European U-space regulations, and shifting foc..."
     },
     {
-      "id": 28,
+      "id": 32,
       "cat": "Újdonság",
       "source": "sUAS News",
       "age": "Ma",
@@ -226,7 +258,7 @@
       "summary": "House of RC has launched version 3.0, completely redesigning its mobile-first platform to unite radio-controlled racing, live timing, Race Radar mapping, Pitlog tracking, and community news across RC drones, planes, helicopters, cars, and b..."
     },
     {
-      "id": 29,
+      "id": 33,
       "cat": "Újdonság",
       "source": "sUAS News",
       "age": "Ma",
@@ -234,44 +266,12 @@
       "summary": "Constellation Response has launched a dedicated NDAA-compliant drones page featuring TER Drones' US-built 10-inch FPV aircraft—the HOURGLASS Alpha, Bravo, and Bravo Thermal—offering up to a 6 lb payload capacity and published pricing starti..."
     },
     {
-      "id": 30,
+      "id": 34,
       "cat": "Újdonság",
       "source": "sUAS News",
       "age": "Ma",
       "title": "Fact Sheet: President Trump Takes Decisive Action to Eliminate Cuba’s Drone and Missile Threat to the American Homeland",
       "summary": "The United States Military and U.S. Southern Command conducted a precision strike on a military facility and naval shipyard in the Port of Havana, eliminating offensive amphibious and aerial attack drone capabilities that threatened U.S. mi..."
-    },
-    {
-      "id": 31,
-      "cat": "Szigorítás",
-      "source": "sUAS News",
-      "age": "Ma",
-      "title": "University Projects vs. Jet Cruise Drones: Assessing the Real Cuban UAS Threshold",
-      "summary": "While media coverage fixates on amateurish Cuban drone footage, a genuine threat would look far different. Here is how a deployment of Russian jet-powered Geran 5 cruise drones and Shahed decoys in northern Cuba would put Florida, critical ..."
-    },
-    {
-      "id": 32,
-      "cat": "Újdonság",
-      "source": "sUAS News",
-      "age": "Ma",
-      "title": "ideaForge Crosses 1 Million Customer Flights, Outlines 2027 Autonomous UAV Strategy",
-      "summary": "ideaForge CEO Ankit Mehta reflects on a landmark 2026—from NATO flight-test training, US DoD cold-weather trials, and one million customer flights to INR 151 crore in heavy-lift R&#038;D backing—and outlines why collaborative aerial autonom..."
-    },
-    {
-      "id": 33,
-      "cat": "Szigorítás",
-      "source": "sUAS News",
-      "age": "Ma",
-      "title": "US Strikes Havana Harbour Over ‘Offensive Drone Programme’ – Rubio Shows Decade-Old Skywalker X8",
-      "summary": "Following US precision strikes on Havana harbour targeting an alleged Cuban 'offensive drone programme', Secretary of State Marco Rubio released imagery of the supposed threat: a decade-old, off-the-shelf Skywalker X8 foam flying wing fitte..."
-    },
-    {
-      "id": 34,
-      "cat": "Újdonság",
-      "source": "sUAS News",
-      "age": "Ma",
-      "title": "UXMachines presents NOTAM research at SESAR Innovation Days 2026",
-      "summary": "UXMachines presented its context-aware NOTAM research and a live AEROphoria demonstration at SESAR Innovation Days 2026 in Cork, Ireland. Combining aeronautical data, mission parameters, and AI, the upcoming feature delivers plain-language ..."
     },
     {
       "id": 35,
