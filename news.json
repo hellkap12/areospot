@@ -1,5 +1,5 @@
 {
-  "updatedAt": "Frissítve: 2026-12-31",
+  "updatedAt": "Frissítve: 2027-01-01",
   "items": [
     {
       "id": 1,
@@ -195,6 +195,22 @@
     },
     {
       "id": 25,
+      "cat": "Újdonság",
+      "source": "sUAS News",
+      "age": "Ma",
+      "title": "CATL-Powered AutoFlight Hybrid eVTOL Sets 905.6 km Record, Expanding Regional Air Mobility",
+      "summary": "AutoFlight’s CATL-powered V2000 hybrid eVTOL has set a new 2-ton-class world range record, flying 905.6 km continuously in 4 hours and 27 minutes. Equipped with an aviation-grade range extender and high-power hybrid battery, the aircraft de..."
+    },
+    {
+      "id": 26,
+      "cat": "Újdonság",
+      "source": "sUAS News",
+      "age": "Ma",
+      "title": "MAA Publishes Regulatory Notice 2026/06 on Hosting Civil and Military UAS Over MOD Estate",
+      "summary": "The UK Military Aviation Authority (MAA) has released Regulatory Notice MAA/RN/2026/06, outlining the safety assurance checks Heads of Establishment must complete before permitting civil or military UAS operations over the MOD estate—while ..."
+    },
+    {
+      "id": 27,
       "cat": "Légtér",
       "source": "sUAS News",
       "age": "Ma",
@@ -202,7 +218,7 @@
       "summary": "While overnight \"drone experts\" dominated 2026 headlines, the commercial industry quietly delivered record results. Flyby Guys reflects on public misconceptions, temporary airspace challenges, a 3,000-mission year with just six pilots, and ..."
     },
     {
-      "id": 26,
+      "id": 28,
       "cat": "Újdonság",
       "source": "sUAS News",
       "age": "Ma",
@@ -210,7 +226,7 @@
       "summary": "Amazon has been granted US patent 12,844,308 B1 for a three-lane backup flight computer architecture designed to safely land a Prime Air delivery drone if its primary brain locks up. While sensible engineering, commercial operators like Man..."
     },
     {
-      "id": 27,
+      "id": 29,
       "cat": "Szigorítás",
       "source": "sUAS News",
       "age": "Ma",
@@ -218,7 +234,7 @@
       "summary": "Airspace apps don't always show ground-level drone rules buried on park websites, stadium banned-item lists, or campus policies. OpenPlaceRules brings these published local restrictions together in a free, open registry covering more than 1..."
     },
     {
-      "id": 28,
+      "id": 30,
       "cat": "Újdonság",
       "source": "sUAS News",
       "age": "Ma",
@@ -226,7 +242,7 @@
       "summary": "Brazilian platform Lumantir logged unusual US military tanker activity over the Caribbean 40 minutes before President Trump ordered the December 28 F-35 strike on a Havana Bay shipyard. Post-strike satellite reflectance analysis confirmed d..."
     },
     {
-      "id": 29,
+      "id": 31,
       "cat": "Újdonság",
       "source": "sUAS News",
       "age": "Ma",
@@ -234,7 +250,7 @@
       "summary": "Ondas Inc. has secured a $15 million follow-on order for IRONWAVE, its containerized ground-and-aerial robotic system built to support frontline maneuver forces and reduce soldier exposure. Following hundreds of operational missions, delive..."
     },
     {
-      "id": 30,
+      "id": 32,
       "cat": "Újdonság",
       "source": "sUAS News",
       "age": "Ma",
@@ -242,7 +258,7 @@
       "summary": "Flying an inspection drone into tunnels, mines, or steel tanks often kills the radio link, while dragging a tether adds heavy corner friction. OPTYRON has launched free browser calculators comparing cable-pull drag against onboard fibre-opt..."
     },
     {
-      "id": 31,
+      "id": 33,
       "cat": "Jogszabály",
       "source": "sUAS News",
       "age": "Ma",
@@ -250,28 +266,12 @@
       "summary": "After nearly 11 years of pioneering unmanned traffic management, Polish UTM company Droneradar is concluding operations in 2026. Founder Paweł Korzec reflects on co-developing PansaUTM, shaping European U-space regulations, and shifting foc..."
     },
     {
-      "id": 32,
+      "id": 34,
       "cat": "Újdonság",
       "source": "sUAS News",
       "age": "Ma",
       "title": "House of RC 3.0 is here: our biggest release ever",
       "summary": "House of RC has launched version 3.0, completely redesigning its mobile-first platform to unite radio-controlled racing, live timing, Race Radar mapping, Pitlog tracking, and community news across RC drones, planes, helicopters, cars, and b..."
-    },
-    {
-      "id": 33,
-      "cat": "Újdonság",
-      "source": "sUAS News",
-      "age": "Ma",
-      "title": "Constellation Response Opens Dedicated NDAA Drones Page for Agencies and SAR Teams",
-      "summary": "Constellation Response has launched a dedicated NDAA-compliant drones page featuring TER Drones' US-built 10-inch FPV aircraft—the HOURGLASS Alpha, Bravo, and Bravo Thermal—offering up to a 6 lb payload capacity and published pricing starti..."
-    },
-    {
-      "id": 34,
-      "cat": "Újdonság",
-      "source": "sUAS News",
-      "age": "Ma",
-      "title": "Fact Sheet: President Trump Takes Decisive Action to Eliminate Cuba’s Drone and Missile Threat to the American Homeland",
-      "summary": "The United States Military and U.S. Southern Command conducted a precision strike on a military facility and naval shipyard in the Port of Havana, eliminating offensive amphibious and aerial attack drone capabilities that threatened U.S. mi..."
     },
     {
       "id": 35,
